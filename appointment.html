@@ -33,9 +33,6 @@
     <meta name="twitter:description" content="Book a bespoke fashion and custom tailoring appointment with RemagStyle in Accra, Ghana.">
     <meta name="twitter:image" content="https://remag.style/image/hero2.jpg">
     <meta name="twitter:image:alt" content="Woman in an orange sequined corset gown admiring a beaded red and pink garment on a tailor's mannequin">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background: #F9F8F6; color: #111111; -webkit-font-smoothing: antialiased; }
         .font-serif { font-family: 'Cormorant Garamond', serif; }
@@ -69,28 +66,41 @@
         loadScript(function(){beTracker.t({hash:"d84d52199bf30a35cca0233e6cb5857c"})});
     </script>
     <link rel="stylesheet" href="css/appointment.css">
+    <link rel="stylesheet" href="atelier.css">
+    <link rel="stylesheet" href="editorial.css">
+    <script src="design-reference.js" defer></script>
+    <link rel="stylesheet" href="winter.css">
+    <script defer src="winter.js"></script>
 </head>
 <body class="site-theme min-h-screen bg-brand-bg text-brand-text">
-    <header class="border-b border-brand-border/60 bg-brand-bg/95 backdrop-blur-md">
-        <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-            <a href="index.html" aria-label="REMAGSTYLE home" class="flex items-center">
-                <img src="image/Logo.png" width="512" height="512" alt="REMAGSTYLE" decoding="async" class="h-14 w-14 object-contain">
-            </a>
-            <a href="index.html" class="text-[10px] font-medium uppercase tracking-[0.18em] transition-opacity hover:opacity-50">Back to site</a>
+    <a class="rs-skip" href="#main">Skip to content</a>
+    <header class="mast">
+        <nav aria-label="Main">
+            <div class="mast-side">
+                <a href="gallery.html">Gallery</a>
+                <a href="index.html#bespoke">Bespoke</a>
+                <a href="index.html#atelier">Our atelier</a>
+            </div>
+            <a href="index.html" class="wordmark" aria-label="REMAGSTYLE home">REMAGSTYLE</a>
+            <div class="mast-side">
+                <a href="track-order.html">Track order</a>
+                <a href="index.html#footer">Contact</a>
+                <a href="index.html#account">Account</a>
+            </div>
         </nav>
     </header>
 
-    <main class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-12">
-        <section class="relative overflow-hidden rounded-xl bg-[#D6D2CA] px-6 py-10 shadow-[0_36px_84px_rgba(0,0,0,0.58)] sm:px-10 sm:py-16 lg:py-20">
+    <main id="main" class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-12">
+        <section class="relative overflow-hidden bg-[#D6D2CA] px-6 py-10 sm:px-10 sm:py-16 lg:py-20">
             <div class="absolute inset-0">
-                <img src="image/hero2.jpg" alt="Woman in an orange sequined corset gown admiring a beaded red and pink garment on a tailor's mannequin" width="1440" height="1799" fetchpriority="high" decoding="async" class="appointment-image-motion h-full w-full object-cover object-[65%] brightness-[0.97]">
-                <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-black/10"></div>
+                <img src="image/hero2.jpg" srcset="image/web/hero2-400.webp 400w, image/web/hero2-720.webp 720w, image/web/hero2-1080.webp 1080w, image/web/hero2-1440.webp 1440w" sizes="(max-width:767px) 100vw, 53vw" alt="Woman in an orange sequined corset gown admiring a beaded red and pink garment on a tailor's mannequin" width="1440" height="1799" fetchpriority="high" decoding="async" class="appointment-image-motion h-full w-full object-cover object-[65%] brightness-[0.97]">
+                <div class="absolute inset-0 " style="background:rgba(28,12,8,.56)"></div>
             </div>
             <div class="relative z-10 text-reveal">
                 <p class="text-[10px] font-medium uppercase tracking-[0.25em] text-white/90">Accra / Ghana</p>
-                <h1 class="mt-3 font-serif text-5xl font-light leading-none text-white sm:text-6xl">Book a bespoke tailoring appointment.</h1>
-                <p class="mt-6 max-w-md text-sm font-bold leading-7 text-white">Let us tailor time for you. Book a private consultation with the REMAGSTYLE atelier to discuss your garment, measurements, fabric, and occasion.</p>
-                <div class="mt-10 border-l-2 border-white/80 pl-4 text-xs font-bold leading-6 tracking-wide text-white drop-shadow-sm">
+                <h1 class="mt-3 font-serif text-5xl font-light leading-none text-white sm:text-6xl">Visit the atelier</h1>
+                <p class="mt-6 max-w-md text-sm font-normal leading-7 text-white">Bring your ideas, fabric or inspiration. We'll discuss the cut, measurements and details of your piece.</p>
+                <div class="mt-10 border-l-2 border-white/80 pl-4 text-xs font-normal leading-6 tracking-wide text-white drop-shadow-sm">
                 <p>Appointments are available Monday - Saturday.</p>
                 <p>9:00 - 18:00, Accra, Ghana.</p>
                 </div>
@@ -100,7 +110,8 @@
         <section>
             <div class="mb-6">
                 <p class="text-[10px] font-medium uppercase tracking-[0.25em] text-brand-muted">Private Consultation</p>
-                <h2 id="appointment-heading" class="mt-1 font-serif text-3xl font-light">Request a custom tailoring appointment</h2>
+                <h2 id="appointment-heading" class="mt-1 font-serif text-3xl font-light">Request a consultation</h2>
+                <p class="request-note">We'll contact you to arrange a time. Sending this request does not reserve a slot.</p>
             </div>
             <form id="appointment-form" aria-labelledby="appointment-heading" class="space-y-5 border border-brand-border bg-white p-5 sm:p-8">
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">

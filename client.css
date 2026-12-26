@@ -1,0 +1,74 @@
+[hidden]{display:none!important}
+.brand-name{font:500 25px var(--display);letter-spacing:.07em}
+.member-nav,.welcome,.pane-heading,.client-nav,.order-filters,.fit-tools{display:flex;align-items:center;gap:26px}
+.member-nav,.client-nav,.help-link,.fit-tools{font-size:14px;font-weight:500}
+.member-nav a:hover,.help-link:hover{text-decoration:underline}
+.welcome,.pane-heading,.fit-tools{justify-content:space-between}
+.welcome{overflow-wrap:anywhere}
+.welcome h1{margin:10px 0}
+.welcome .rs-btn{flex:none}
+#user-display-email,.panes section>p:not(.rs-label),.client-aside p,#orders-loading,.client-empty p,.guide p{font-size:15px;line-height:1.65;color:var(--muted)}
+.client-nav{margin:32px 0;border-bottom:1px solid var(--rule);gap:clamp(12px,3vw,42px)}
+.client-nav button{padding:15px 0;border-bottom:3px solid transparent}
+.client-nav [aria-current],.client-nav button:hover{border-color:var(--wine);color:var(--wine)}
+.workspace,.fit-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,29%);gap:5%;align-items:start}
+.panes h2,.client-aside h2,.client-empty h3,.fit-layout h2,.guide .guide-title{font:500 clamp(31px,3vw,44px)/1.1 var(--display);letter-spacing:-.025em;margin-bottom:15px}
+.client-aside,.guide,.client-empty{background:var(--linen)}
+.client-aside img{width:100%;aspect-ratio:5/3;height:auto;object-fit:cover;object-position:50% 29%}
+.client-aside>div,.guide,.client-empty{padding:clamp(20px,2.2vw,36px)}
+.client-aside h2,.client-empty h3,.guide .guide-title{font-size:32px}
+.client-aside .rs-link,.client-empty .rs-link{margin-top:14px}
+.help-link{display:block;border-top:1px solid var(--rule);padding:20px;color:var(--wine);text-align:center}
+.order-filters{margin:10px 0 24px;gap:14px}
+.order-filters label{font-size:14px}
+.order-filters label:first-child{flex:1;min-width:0}
+.order-filters :is(input,select),#measurement-fields input{display:block;font:400 16px var(--body);width:100%;min-width:0;padding:13px;border:1px solid #94857a;background:white;margin-top:7px}
+.panes :is(input,select,textarea){font-size:16px;max-width:100%}
+.panes label,#measurement-fields label{font-size:14px;letter-spacing:normal;text-transform:none}
+#fit-history{margin-top:24px}
+#fit-history summary{cursor:pointer;padding:20px 0;border-block-start:1px solid var(--rule);color:var(--wine)}
+#fit-history dl{columns:2;column-gap:30px;margin-bottom:24px}
+#fit-history dl div{display:flex;justify-content:space-between;gap:10px;break-inside:avoid;padding:8px 0;font-size:14px;text-transform:capitalize}
+#fit-history dd{white-space:nowrap;font-weight:600}
+.stages{display:flex;margin:24px 0;font-size:12px;color:var(--muted)}
+.stages li{flex:1;border-top:3px solid var(--rule);padding:10px 0;margin-right:3px}
+.stages :is(.done,[aria-current]){border-color:var(--wine)}
+.stages [aria-current]{font-weight:700;color:var(--wine)}
+.fit main{max-width:1150px}
+.fit-layout form{min-width:0}
+.fit-tools button{min-height:44px;min-width:50px;border:1px solid var(--rule)}
+.fit-tools [aria-pressed=true]{background:var(--wine);color:white}
+.fit-layout progress{width:100%;height:8px;accent-color:var(--wine)}
+.guide svg{width:100%;margin-bottom:24px;color:var(--wine)}
+#measurement-fields input:focus{outline:2px solid var(--wine);outline-offset:2px}
+#measurement-fields label:focus-within{color:var(--wine);font-weight:600}
+#measurement-fields label{min-width:0}
+#measurement-message,#measurement-intro,#size-chart-btn{font-size:15px}
+@media(max-width:760px){
+ .workspace,.fit-layout{grid-template-columns:100%;gap:28px}
+ .member-nav,.guide svg{display:none}
+ .welcome,.order-filters{align-items:stretch;flex-direction:column;gap:15px}
+ .client-nav{justify-content:space-between;gap:4px;font-size:clamp(12px,3.4vw,14px);margin:20px 0}
+ #fit-history dl{columns:1}
+ .stages{flex-direction:column}
+ .stages li{border-top:0;border-left:3px solid var(--rule);padding:5px 12px;margin-bottom:2px}
+ .fit-layout{display:flex;flex-direction:column;align-items:stretch}
+ .guide{order:-1;padding:16px}
+ .guide .guide-title{font-size:25px;margin-bottom:5px}
+ .fit-tools{gap:6px}
+ .client main{padding-bottom:110px}
+}
+#measurement-fields small{display:block;font:400 14px/1.45 var(--body);margin-top:8px}
+.fit-layout progress::-webkit-progress-value{background:var(--wine)}
+.fit-layout progress::-webkit-progress-bar{background:var(--rule)}
+.fit-layout progress{appearance:none}
+.fit main{padding-bottom:120px}
+#fit-history dd{text-transform:none}
+@media(max-width:760px){
+ .guide svg{display:block;width:124px;float:right;margin:0 0 8px 8px}
+ .guide .guide-title{font-size:22px}
+}
+:is(#size-chart-modal,#delete-account-modal){width:100%;height:100%;max-width:none;max-height:none;border:0;color:var(--ink);margin:0;overflow:auto}
+:is(#size-chart-modal,#delete-account-modal)::backdrop{background:transparent}
+#size-chart-close{min-width:44px;min-height:44px}
+#delete-account-modal>form{max-height:92dvh;overflow:auto}

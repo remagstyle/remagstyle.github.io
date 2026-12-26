@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Confirm your email | REMAGSTYLE</title>
+<script>const callbackUrl=location.href; history.replaceState(null,'',location.pathname);</script>
+<link rel="stylesheet" href="private-access.css">
+</head>
+<body style="background:#f6f4ef;margin:1rem">
+<main>
+<h1 style="text-align:center;font:normal 18px Georgia;letter-spacing:.2em;margin-top:12vh">REMAGSTYLE</h1>
+<div id="verify" class="verify"><p>Connecting to Firebase. If this takes too long, check your connection and reopen the email link.</p></div>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+import { privateAccess } from './private-access.js';
+const app = initializeApp({ apiKey: 'AIzaSyCzcxTLAUH83sQsia4dPg5py19YzRsmw0o', authDomain: 'remagstyle-43b41.firebaseapp.com', projectId: 'remagstyle-43b41', messagingSenderId: '145831201308', appId: '1:145831201308:web:489a014516356f73a72dd9' });
+privateAccess(app).prompt(document.querySelector('#verify'),null,null,callbackUrl);
+</script>
+</body>
+</html>

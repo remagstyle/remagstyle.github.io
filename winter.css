@@ -1,0 +1,94 @@
+.winter{--foil:#efd097;--pine:#123b31;--berry:#530e22;--champagne:#fff9ed}
+.w-note{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 18px;text-align:center;font:500 12px/1.5 var(--body);letter-spacing:.08em;background:var(--pine);color:var(--champagne);overflow-wrap:anywhere}
+.w-note:before,.w-note:after{content:"✦";color:var(--foil)}
+.winter .cover{position:relative;isolation:isolate;color:var(--champagne);background:radial-gradient(ellipse at 21% 8%,#822339,transparent 55%),linear-gradient(140deg,#580d22,#290614 65%)}
+.winter .cover-info{isolation:isolate;overflow:visible}
+.winter .cover h1{font-size:clamp(74px,8.45vw,172px);line-height:.92}
+.winter .cover h1 em,.winter .cover .rs-label,.winter .counter,.winter .counter b{color:var(--foil)}
+.winter .cover .rs-label:before,.winter .counter span:before{background:var(--foil)}
+.winter .cover .intro,.winter .cover .rs-link{color:var(--champagne)}
+.winter .cover .rs-btn,.winter .winter-edit .rs-btn{background:var(--foil);color:#34101b}
+.winter .cover .rs-btn:hover,.winter .winter-edit .rs-btn:hover{background:#fff3ce}
+.winter .cover .rs-link{border-color:var(--foil)}
+.winter .look-controls button{color:var(--champagne);border-color:#d5b487}
+.winter .look-controls button:hover{color:var(--berry);background:var(--foil)}
+.winter .cover :focus-visible,.winter-edit :focus-visible{outline:3px solid white;outline-offset:3px}
+.winter #look:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#21041245,transparent 34%),linear-gradient(110deg,#edb16d1c,transparent 60%)}
+.winter .cover-text,.winter .look-controls{z-index:3}
+.winter .cover-text{position:relative}
+@media(max-width:767px){
+ .winter .cover h1{font-size:clamp(36px,10.4vw,70px);line-height:1.08}
+ .winter .look-controls button{color:var(--berry)}
+ .w-note{font-size:11px;letter-spacing:.035em;gap:8px}
+}
+.w-decor,.w-flakes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.w-decor{z-index:1}
+.w-ball{position:absolute;top:11%;left:43%;width:clamp(49px,5.6vw,106px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 22%,#fffce6,#eabb70 21%,#784018 57%,#f6c07b 80%,#633311);box-shadow:0 14px 24px #25040938;transform-origin:50% -12vh;transform:rotate(var(--sway,0deg))}
+.w-ball:before{content:"";position:absolute;bottom:99%;left:41%;width:18%;height:12%;background:linear-gradient(90deg,#8d531c,#ffefbe,#ad732a);border-radius:20%}
+.w-ball:after{content:"";position:absolute;width:1px;left:50%;height:50vh;bottom:110%;background:#edcd90}
+.w-ball canvas{display:block;width:100%;height:100%;border-radius:50%}
+.w-ball.small{left:39.4%;top:6%;width:3%;background:radial-gradient(circle at 30% 22%,#fff7dc,#ca4051 9%,#870722 36%,#360717 66%,#bd5c51 83%,#400209)}
+.w-gift{position:absolute;left:39%;bottom:9%;width:clamp(64px,6.8vw,130px);aspect-ratio:1.35;perspective:550px}
+.w-box{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(var(--float,0px)) rotateX(-20deg) rotateY(var(--turn,-26deg)) rotateZ(-5deg)}
+.w-box i{position:absolute;inset:0;box-shadow:inset 0 0 0 1px #e0bc7360;background:linear-gradient(90deg,transparent 15%,#cf9855 15%,#ffeaac 21%,#bc803c 27%,transparent 27%),linear-gradient(140deg,#256052,#08231c);color:#ffe4ad;display:grid;place-items:center;font:500 clamp(7px,.62vw,12px) var(--display);padding-left:22%}
+.w-box i:nth-child(2){transform-origin:right;transform:rotateY(-90deg);filter:brightness(.7)}
+.w-box i:nth-child(3){height:135%;transform-origin:top;transform:rotateX(-90deg);background:linear-gradient(0deg,transparent 44%,#e8b977 44%,#ffedad 54%,transparent 54%),linear-gradient(90deg,#27584c 15%,#cf9855 15%,#ffefa4 21%,#bc803c 27%,#184638 27%)}
+.w-silk{mask-image:linear-gradient(to right,black 75%,transparent);position:absolute;width:52%;left:0;bottom:-8%;height:27%;opacity:.65;transform:translateY(var(--float,0px))}
+.w-flakes i{position:absolute;top:-6px;left:var(--x);width:var(--r);height:var(--r);background:#ffefda;border-radius:50%;opacity:.65;animation:drift var(--t) linear var(--delay) infinite}
+@keyframes drift{to{transform:translate(44px,125vh)}}
+@media(max-width:1023px){.w-gift{left:36%}.w-ball{left:44%}}
+@media(max-width:767px){
+ .w-ball{left:5%;top:6%;width:42px}.w-ball.small{left:19%;width:23px;top:3%}
+ .w-gift{top:min(55vw,32svh);left:7%;width:52px}
+ .w-silk{width:100%;height:14%}
+}
+.w-decor.idle i,.paused .w-flakes i{animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){
+ .winter:not(.paused) .cover h1{animation:w-rise .75s cubic-bezier(.18,.7,.22,1)}
+ .winter:not(.paused) #portrait{transform:translate3d(var(--pan,0px),var(--depth,0px),0) scale(1.07)}
+ .winter:not(.paused) .cover-text{transform:translateY(var(--lift,0px))}
+ .winter:not(.paused) .story picture,.winter:not(.paused) .studio picture{overflow:hidden;display:block}
+ .winter:not(.paused) :is(.story,.studio) img{transform:translateY(var(--shift,0px)) scale(1.09)}
+ .winter:not(.paused) .w-arrive{animation:w-rise .65s cubic-bezier(.18,.7,.22,1)}
+ .winter:not(.paused) .w-unveil{animation:w-mask .5s ease-out}
+ @keyframes w-rise{from{opacity:.25;transform:perspective(800px) translate3d(0,16px,-24px)}}
+ @keyframes w-mask{from{clip-path:inset(0 7% 0 0)}to{clip-path:inset(0)}}
+}
+.winter-edit{background:var(--pine);color:var(--champagne);padding:var(--section) var(--gutter)}
+.w-head,.w-actions,.w-card span,.w-arrows{display:flex;align-items:center;gap:16px}
+.w-head,.w-card span{justify-content:space-between}
+.w-head{flex-wrap:wrap}
+.w-head h2{margin-top:14px;overflow-wrap:anywhere}
+.winter-edit .rs-label,.winter-edit .rs-link{color:var(--foil)}
+.w-arrows[hidden]{display:none}
+.w-arrows button{border-radius:50%;width:48px;height:48px;border:1px solid var(--foil);font-size:22px;color:var(--foil)}
+.w-arrows button:disabled{opacity:.45}
+.w-arrows button:enabled:hover{background:var(--foil);color:var(--pine)}
+.w-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:var(--foil) transparent;scrollbar-width:thin;padding:32px 0 24px}
+.w-card{flex:0 0 calc((100% - 48px)/3);min-width:0;scroll-snap-align:start;perspective:900px}
+.w-card:focus-visible{outline-offset:-3px}
+.w-card figure{overflow:hidden;background:#24473d;aspect-ratio:4/5;transition:transform .3s ease;position:relative}
+.w-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.w-card span{font:500 clamp(24px,2.3vw,42px)/1.2 var(--display);margin-top:15px}
+.w-card span:after{content:"↗";color:var(--foil);font:20px var(--body)}
+.w-actions{margin-top:24px;gap:26px;flex-wrap:wrap}
+.winter .edit{display:none}
+@media(max-width:900px){.w-card{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:680px){.w-card{flex-basis:100%}.w-actions{gap:12px}.w-head .rs-title{font-size:36px}}
+.w-motion{position:absolute;z-index:2;top:16px;right:16px;min-height:44px;padding:0 16px;border-radius:24px;background:#190c0dcc;color:#fff;font:500 12px var(--body)}
+.w-motion:hover{background:#180f0b}
+@media(prefers-reduced-motion:no-preference){
+ .winter:not(.paused) .mast-side a{background:linear-gradient(currentColor,currentColor) left 84%/0 1px no-repeat;transition:background-size .22s ease}
+ .winter:not(.paused) .mast-side a:hover{background-size:100% 1px;text-decoration:none}
+ .winter:not(.paused) .rs-btn{transition:transform .17s ease-out,background .2s}
+ .winter:not(.paused) .w-card:hover img{transform:scale(1.045)}
+ .winter:not(.paused) .w-card figure:after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(120deg,#fff3b235,transparent 55%);transition:opacity .25s}
+ .winter:not(.paused) .w-card:hover figure:after{opacity:1}
+ .winter:not(.paused) form label{transition:color .18s,translate .18s}
+ .winter:not(.paused) form :is(label:focus-within,label:has(+ input:focus),label:has(+ textarea:focus)){color:var(--wine);translate:0 -2px}
+ .winter:not(.paused) :is(#mobile-menu:not(.hidden),.bg-green-50,[role=status]:not(:empty):not(#announce)){animation:w-enter .2s ease-out}
+ .winter:not(.paused) main{animation:w-enter .24s ease-out}
+ @keyframes w-enter{from{opacity:.72}}
+}
+.winter.paused :is(.w-card figure,.rs-btn){transform:none!important}
+.winter.paused :is(.w-decor,.w-card,.w-card img,.w-card figure,.counter span:before){animation:none!important;transition:none!important}

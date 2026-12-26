@@ -1,0 +1,10 @@
+.recipient{max-width:28rem;margin:2rem auto;padding:clamp(1.25rem,5vw,2.25rem);text-align:left;background:#fff;color:#211e1a;border:1px solid #d6cec0;font:15px/1.55 system-ui,sans-serif}
+.recipient h2{font:normal 2rem/1.15 Georgia,serif;margin:0 0 1rem}
+.recipient p{margin:1rem 0}
+.recipient label,.recipient input,.recipient button{display:block;width:100%}
+.recipient input,.recipient button{box-sizing:border-box;font:inherit;min-height:48px;padding:.65rem .8rem;border:1px solid #655e55;margin:.4rem 0 1rem}
+.recipient button{background:#211e1a;color:white;cursor:pointer}
+.recipient button:disabled{background:#655e55}
+.recipient a,.end-private{text-decoration:underline;text-underline-offset:3px}
+.end-private{display:block;margin:0 auto 1rem;font:14px system-ui;min-height:44px}
+.recipient :focus-visible,.end-private:focus-visible{outline:3px solid #855d26;outline-offset:3px}

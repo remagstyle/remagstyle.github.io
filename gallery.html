@@ -33,9 +33,6 @@
     <meta name="twitter:description" content="Explore bespoke African fashion, modern Kente garments, couture designs, and custom tailoring from RemagStyle in Accra, Ghana.">
     <meta name="twitter:image" content="https://remag.style/image/1.jpg">
     <meta name="twitter:image:alt" content="Man wearing a gold and black patterned tailored jacket with matching shorts">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #F9F8F6; color: #111111; -webkit-font-smoothing: antialiased; }
         .font-serif { font-family: 'Cormorant Garamond', serif; }
@@ -54,7 +51,7 @@
         .tile:focus-visible { outline: 2px solid #111111; outline-offset: 3px; }
         /* Instagram-style hover caption */
         .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 55%); opacity: 0; transition: opacity .35s; pointer-events: none; }
-        .tile-caption { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; color: #fff; font-size: 12px; line-height: 1.4; text-align: left; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+        .tile-caption { overflow-wrap:anywhere; position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; color: #fff; font-size: 12px; line-height: 1.4; text-align: left; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
         @media (hover: hover) {
             .tile:hover::after, .tile:focus-visible::after { opacity: 1; }
             .tile:hover .tile-caption, .tile:focus-visible .tile-caption { opacity: 1; transform: none; }
@@ -87,26 +84,32 @@
         loadScript(function(){beTracker.t({hash:"d84d52199bf30a35cca0233e6cb5857c"})});
     </script>
     <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="atelier.css">
+    <link rel="stylesheet" href="editorial.css">
+    <link rel="stylesheet" href="catalogue.css">
+    <link rel="stylesheet" href="winter.css">
+    <script defer src="winter-looks.js"></script><script defer src="winter.js"></script>
 </head>
 <body class="site-theme bg-brand-bg text-brand-text flex flex-col min-h-screen selection:bg-brand-text selection:text-white">
 
-    <header id="site-header" class="z-40 bg-brand-bg border-b border-brand-border/60">
-        <nav class="px-4 md:px-8 lg:px-12 py-3.5 md:py-4 flex items-center justify-between">
-            <div class="md:hidden">
-                <button id="mobile-menu-btn" class="p-1.5 text-brand-text focus:outline-none" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+    <a class="rs-skip" href="#main">Skip to content</a>
+    <header class="mast" id="site-header">
+        <nav aria-label="Main">
+            <div class="mast-side"><button id="mobile-menu-btn" class="p-1.5 text-brand-text" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                    </svg>
                 </button>
+                <a href="gallery.html" aria-current="page">Gallery</a>
+                <a href="index.html#bespoke">Bespoke</a>
+                <a href="index.html#atelier">Our atelier</a>
             </div>
-            <a href="index.html" aria-label="REMAGSTYLE home" class="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0">
-                <img src="image/Logo.png" width="512" height="512" alt="REMAGSTYLE" class="absolute left-1/2 top-1/2 z-10 h-32 w-32 -translate-x-1/2 -translate-y-1/2 scale-[1.69] object-contain sm:h-36 sm:w-36">
-            </a>
-            <div class="hidden md:flex items-center space-x-6 lg:space-x-8 text-[11px] lg:text-[12px] font-medium tracking-[0.18em] uppercase">
-                <a href="index.html" class="hover:opacity-50 transition-opacity">Home</a>
-                <a href="gallery.html" aria-current="page" class="border-b border-brand-text pb-0.5">Gallery</a>
-                <a href="track-order.html" class="hover:opacity-50 transition-opacity">Track Order</a>
-                <a href="index.html#footer" class="hover:opacity-50 transition-opacity">Contact</a>
+            <a href="index.html" class="wordmark" aria-label="REMAGSTYLE home">REMAGSTYLE</a>
+            <div class="mast-side">
+                <a href="track-order.html">Track order</a>
+                <a href="index.html#footer">Contact</a>
+                <a href="index.html#account">Account</a>
             </div>
-            <a href="appointment.html" class="text-[10px] font-medium tracking-[0.18em] uppercase border border-brand-text px-4 py-2 hover:bg-brand-text hover:text-white transition-colors">Book</a>
         </nav>
     </header>
 
@@ -140,20 +143,29 @@
     </button>
 
     <main id="main" class="flex-1">
-        <section class="text-center max-w-2xl mx-auto px-4 pt-12 sm:pt-16 pb-8 space-y-2">
-            <span class="text-[10px] sm:text-xs tracking-[0.25em] uppercase font-light text-brand-muted">Atelier Archive</span>
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-brand-text">RemagStyle Fashion Gallery</h1>
-            <p class="text-xs sm:text-sm font-light text-brand-muted">Bespoke designs from our atelier in Accra. Tap any piece to see it larger.</p>
-            <p class="text-xs sm:text-sm font-light text-brand-muted">Return to the <a href="index.html" class="underline underline-offset-4 hover:opacity-50 transition-opacity">RemagStyle home page</a>, or <a href="appointment.html" class="underline underline-offset-4 hover:opacity-50 transition-opacity">book a custom tailoring appointment</a> in Accra.</p>
+        <section class="catalogue-title">
+            <div>
+                <p class="rs-label">REMAGSTYLE</p>
+                <h1 class="rs-title">The <em>Gallery</em></h1>
+            </div>
+            <label class="catalogue-search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="search" type="search" placeholder="Search designs and collections" aria-label="Search designs and collections" maxlength="80">
+            </label>
         </section>
-
+        <div class="catalogue-tools">
         <div id="collections" class="hidden flex flex-wrap justify-center gap-2 px-4 mb-3" role="group" aria-label="Browse by collection"></div>
         <div id="filters" class="hidden flex justify-center gap-2" role="group" aria-label="Filter the gallery">
-            <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All media</button>
             <button type="button" class="chip" data-filter="image" aria-pressed="false">Photos</button>
             <button type="button" class="chip" data-filter="video" aria-pressed="false">Videos</button>
         </div>
+        </div>
+        <div class="catalogue-summary">
         <p id="count" class="text-center text-[11px] tracking-[0.1em] text-brand-muted mt-3 mb-6 min-h-[1rem]" aria-live="polite"></p>
+        <button id="clear" type="button" hidden>Clear filters</button>
+        </div>
+        <p id="empty" hidden>No designs match your search. Try another fabric, colour or collection.</p>
 
         <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 pb-16 sm:pb-24">
             <div id="masonry" class="flex items-start gap-3 sm:gap-4" aria-busy="true"></div>
@@ -185,18 +197,26 @@
         <button id="lb-next" type="button" class="lb-btn right-3 top-1/2 -translate-y-1/2" aria-label="Next">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"/></svg>
         </button>
+        <button type="button" id="zoom" aria-pressed="false">Zoom in</button>
         <div id="lb-stage" class="lb-stage"></div>
         <div class="lb-info">
             <p id="lb-collection" class="hidden text-[10px] tracking-[0.25em] uppercase text-gray-400 mb-1"></p>
             <p id="lb-caption" class="hidden mx-auto max-w-xl text-sm font-light leading-6"></p>
-            <p id="lb-count" class="mt-1 text-[10px] tracking-[0.2em] text-gray-400"></p>
+            <div class="lb-actions">
+                <a href="guest-order.html">Start an order</a>
+                <a href="appointment.html">Book a consultation</a>
+                <button type="button" id="copy-look">Copy link</button>
+            </div>
+            <p id="lb-count" aria-live="polite" class="mt-1 text-[10px] tracking-[0.2em] text-gray-400"></p>
         </div>
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-
+        async function source() {
+            const [{ initializeApp }, { getFirestore, collection, getDocs }] = await Promise.all([
+                import('https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js'),
+                import('https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js')
+            ]);
         const app = initializeApp({
             apiKey: "AIzaSyCzcxTLAUH83sQsia4dPg5py19YzRsmw0o",
             authDomain: "remagstyle-43b41.firebaseapp.com",
@@ -205,6 +225,9 @@
             appId: "1:145831201308:web:489a014516356f73a72dd9"
         });
         const db = getFirestore(app);
+            return (name) => getDocs(collection(db,name));
+        }
+
         const $ = (id) => document.getElementById(id);
 
         const BASE = 'https://res.cloudinary.com/hjsztwfj';
@@ -215,8 +238,16 @@
 
         // Shown until the first photos are uploaded from the admin dashboard.
         let galleryViewSent = false;
-        const FALLBACK = [[1, 1440, 1747, 'Man wearing a gold and black patterned tailored jacket with matching shorts'], [2, 1080, 1074, 'Woman in a pink and red patterned dress with a ruffled shoulder'], [3, 1440, 1797, 'Woman in a short red sequined dress with sheer lace sleeves'], [4, 1280, 1597, 'Woman in a cream corset-style gown with a sheer tulle train, holding dried flowers'], [5, 1440, 1797, 'Smiling woman in an orange satin dress and a magenta head wrap'], [6, 1440, 1797, 'Man in a white traditional outfit with an orange embroidered front panel']]
-            .map(([number, width, height, name]) => ({ kind: 'image', caption: '', alt: name, ratio: clampRatio(width, height), thumb: `image/${number}.jpg`, full: `image/${number}.jpg` }));
+        const FALLBACK = [
+            ['evening','2','Eveningwear','Champagne gown with a flowing split skirt'],
+            ['kente','hero%203','Modern Kente','Woven Kente bodice with a black train'],
+            ['tailoring','1','Menswear','Gold and burgundy patterned tailored suits'],
+            ['copper','hero2','Atelier details','Copper sequins beside a red beaded bodice'],
+            ['red','3','Cocktail dress','Red dress with cut-out details and long sleeves'],
+            ['occasion','4','Occasionwear','Coordinated red suit and floral dress'],
+            ['beading','5','Beadwork','Copper beaded neckline'],
+            ['traditional','6','Traditional tailoring','White and orange embroidered menswear']
+        ].map(([key,file,caption,alt])=>({key,kind:'image',caption,alt,ratio:.8,thumb:'image/'+file+'.jpg',full:'image/'+file+'.jpg'}));
 
         // Only well-formed gallery records are used; URLs are built from a validated id, never from free text.
         function itemFromRecord(data) {
@@ -247,7 +278,16 @@
         let currentColumns = 0;
         let collectionList = []; // only collections that have at least one piece
         let activeCollection = 'all';
-        let activeKind = 'all';
+        const params = new URLSearchParams(location.search);
+        let activeKind = ['video','image'].includes(params.get('type')) ? params.get('type') : 'all';
+        const search = $('search');
+        search.addEventListener('input',applyFilters);
+        $('clear').onclick=()=>{
+            activeCollection=activeKind='all';
+            search.value='';
+            applyFilters();
+            search.focus();
+        };
         const tiles = new Map();
         const masonry = $('masonry');
 
@@ -260,6 +300,11 @@
             tile.addEventListener('animationend', () => tile.classList.add('settled'), { once: true });
             tile.setAttribute('aria-label', `${item.kind === 'video' ? 'Play video' : 'View photo'}${item.caption ? `: ${item.caption}` : ''}`);
             const picture = document.createElement('img');
+            if(item.thumb.startsWith('image/')){
+                const base = item.thumb.slice(6,-4).replace('%20','');
+                picture.sizes='(max-width:767px) 44vw, (max-width:1200px) 30vw, 22vw';
+                picture.srcset=[400,720,1080].map(w=>'image/web/'+base+'-'+w+'.webp '+w+'w').join(', ');
+            }
             picture.src = item.thumb;
             picture.alt = item.alt || item.caption || `RemagStyle design ${index + 1}`;
             picture.loading = 'lazy';
@@ -341,7 +386,7 @@
                 chip.addEventListener('click', () => { activeCollection = id; applyFilters(); });
                 bar.append(chip);
             };
-            make('all', 'All');
+            make('all', 'All collections');
             for (const entry of collectionList) make(entry.id, entry.name);
         }
 
@@ -355,11 +400,19 @@
             });
             if (activeKind !== 'all' && !kindsHere.has(activeKind)) activeKind = 'all';
             visible = activeKind === 'all' ? inCollection : inCollection.filter((item) => item.kind === activeKind);
+            const terms = search.value.toLowerCase().trim().split(/\s+/);
+            visible = visible.filter(item=>{
+                const label = [item.caption,item.alt,collectionLabel(item.collectionId),item.kind].join(' ').toLowerCase();
+                return terms.every(term=>label.includes(term));
+            });
+            $('empty').hidden = visible.length > 0;
+            $('clear').hidden = !search.value && activeCollection==='all' && activeKind==='all';
             document.querySelectorAll('#filters .chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === activeKind)));
             document.querySelectorAll('#collections .chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.collection === activeCollection)));
             $('count').textContent = `${visible.length} ${visible.length === 1 ? 'piece' : 'pieces'}`;
             try {
                 const url = new URL(window.location.href);
+                if (activeKind === 'all') url.searchParams.delete('type'); else url.searchParams.set('type',activeKind);
                 if (activeCollection === 'all') url.searchParams.delete('collection'); else url.searchParams.set('collection', activeCollection);
                 window.history.replaceState(null, '', url);
             } catch { /* address bar update is a nicety only */ }
@@ -372,9 +425,39 @@
         let current = -1;
         let lastFocus = null;
 
+        function linkTo(key) {
+            const url = new URL(location.href);
+            if (key) url.searchParams.set('look',key); else url.searchParams.delete('look');
+            history.replaceState(null,'',url);
+        }
+        function zoom(on) {
+            stage.classList.toggle('zoomed',on);
+            $('zoom').textContent=on?'Zoom out':'Zoom in';
+            $('zoom').setAttribute('aria-pressed',String(on));
+            if(on){
+                stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
+                stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2;
+            }
+        }
+        $('zoom').onclick=()=>zoom(!stage.classList.contains('zoomed'));
+        $('copy-look').onclick=async()=>{
+            try {
+                await navigator.clipboard.writeText(location.href);
+                $('copy-look').textContent='Link copied';
+            } catch { $('copy-look').textContent='Copy the address above'; }
+        };
         function showItem(index) {
             current = (index + visible.length) % visible.length;
             const item = visible[current];
+            linkTo(item.key);
+            lightbox.querySelectorAll('.lb-actions a').forEach(link=>{
+                const target=new URL(link.href);
+                target.searchParams.set('look',item.key);
+                link.href=target.href;
+            });
+            zoom(false);
+            $('zoom').hidden=item.kind!=='image';
+            $('copy-look').textContent='Copy link';
             stage.replaceChildren(); // also stops any video that was playing
             let media;
             if (item.kind === 'video') {
@@ -388,6 +471,7 @@
                 media.addEventListener('error', () => { if (!retried && item.original) { retried = true; media.src = item.original; } });
             } else {
                 media = document.createElement('img');
+                media.onclick = $('zoom').onclick;
                 media.alt = item.alt || item.caption || 'REMAGSTYLE design';
                 media.decoding = 'async';
                 media.src = item.full;
@@ -403,7 +487,7 @@
             const several = visible.length > 1;
             $('lb-prev').classList.toggle('hidden', !several);
             $('lb-next').classList.toggle('hidden', !several);
-            if (several) for (const step of [-1, 1]) {
+            if (several && !navigator.connection?.saveData) for (const step of [-1, 1]) {
                 const neighbour = visible[(current + step + visible.length) % visible.length];
                 if (neighbour.kind === 'image') new Image().src = neighbour.full; // load the next picture ahead of time
             }
@@ -412,6 +496,8 @@
         function openViewer(index) {
             if (index < 0) return;
             lastFocus = document.activeElement;
+            document.querySelector('footer').inert=true;
+            if ($('rg-nav')) $('rg-nav').inert=true;
             lightbox.classList.add('open');
             document.body.style.overflow = 'hidden';
             $('site-header').setAttribute('inert', '');
@@ -423,6 +509,9 @@
         }
 
         function closeViewer() {
+            linkTo(null);
+            document.querySelector('footer').inert=false;
+            if ($('rg-nav')) $('rg-nav').inert=false;
             stage.replaceChildren();
             lightbox.classList.remove('open');
             document.body.style.overflow = '';
@@ -440,6 +529,12 @@
         lightbox.addEventListener('click', (event) => { if (event.target === lightbox || event.target === stage) closeViewer(); });
         document.addEventListener('keydown', (event) => {
             if (!lightbox.classList.contains('open')) return;
+            if(event.key==='Tab'){
+                const controls=[...lightbox.querySelectorAll('button, a, video[controls]')].filter(el=>el.offsetWidth>0);
+                const first=controls[0],last=controls[controls.length-1];
+                if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();}
+                else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}
+            }
             if (event.key === 'Escape') closeViewer();
             else if (event.key === 'ArrowLeft' && visible.length > 1) showItem(current - 1);
             else if (event.key === 'ArrowRight' && visible.length > 1) showItem(current + 1);
@@ -447,7 +542,7 @@
         let touchStart = null;
         lightbox.addEventListener('touchstart', (event) => { touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }, { passive: true });
         lightbox.addEventListener('touchend', (event) => {
-            if (!touchStart || visible.length < 2) return;
+            if (stage.classList.contains('zoomed') || !touchStart || visible.length < 2) return;
             const dx = event.changedTouches[0].clientX - touchStart.x;
             const dy = event.changedTouches[0].clientY - touchStart.y;
             touchStart = null;
@@ -490,9 +585,13 @@
             resizeTimer = setTimeout(() => { if (columnsFor(masonry.clientWidth) !== currentColumns && visible.length) layout(); }, 120);
         });
 
+        const remote = source();
+        const deadline = new Promise(resolve=>setTimeout(()=>resolve(null),8000));
         async function readList(name) {
             try {
-                return (await getDocs(collection(db, name))).docs.map((record) => ({ id: record.id, data: record.data() }));
+                const list=await Promise.race([remote.then(fetchList=>fetchList(name)),deadline]);
+                if(!list) return [];
+                return list.docs.map((record) => ({ id: record.id, data: record.data() }));
             } catch (error) {
                 console.error(`Could not load "${name}".`, error);
                 return [];
@@ -510,6 +609,7 @@
             const uploaded = galleryRecords
                 .map((record) => {
                     const item = itemFromRecord(record.data);
+                    if (item) item.key='piece-'+record.id;
                     // A piece pointing at a missing or deleted collection simply shows under "All".
                     if (item && item.collectionId && !names.has(item.collectionId)) item.collectionId = null;
                     return { item, time: record.data.createdAt?.toMillis?.() || 0 };
@@ -517,7 +617,16 @@
                 .filter((entry) => entry.item)
                 .sort((first, second) => second.time - first.time)
                 .map((entry) => entry.item);
+            const requested = params.get('look');
+            // The offline storefront previews deep links using the same curated photographs.
+            const selected=window.winterLooks?.find(item=>item.key===requested);
+            if(selected&&!uploaded.length&&['127.0.0.1','localhost'].includes(location.hostname)){
+                const path='image/web/'+selected.name+'-';
+                uploaded.push({key:selected.key,kind:'image',caption:selected.title,alt:selected.alt,ratio:.8,
+                    thumb:path+'420.webp',full:path+selected.widths.at(-1)+'.webp'});
+            }
             items = uploaded.length ? uploaded : FALLBACK;
+            if(uploaded.length && FALLBACK.some(item=>item.key===requested)) items = [...uploaded,...FALLBACK];
             items.forEach((item, index) => tiles.set(item, makeTile(item, index)));
             // Only collections that actually contain something are shown to visitors.
             const used = new Set(items.map((item) => item.collectionId).filter(Boolean));
@@ -530,6 +639,14 @@
             masonry.setAttribute('aria-busy', 'false');
             renderCollectionChips();
             applyFilters();
+            if(requested){
+                const index=visible.findIndex(item=>item.key===requested);
+                if(index>=0)openViewer(index);
+                else {
+                    $('count').textContent='This design is unavailable. Browse the gallery below.';
+                    linkTo(null);
+                }
+            }
             if (!galleryViewSent && typeof gtag === 'function') { galleryViewSent = true; try { gtag('event', 'view_gallery', { item_count: items.length }); } catch (error) { /* analytics must never affect the page */ } }
         }
         load();

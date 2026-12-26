@@ -86,9 +86,6 @@
         ]
     }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -102,84 +99,6 @@
         ::-webkit-scrollbar-thumb { background: #D1CDC6; border-radius: 9999px; }
         .drawer-overlay { transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
         .drawer-content { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes soft-rise {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .hero-copy-motion { animation: soft-rise 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
-        .hero-copy-motion h1, .hero-copy-motion p { color: #ffffff; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); }
-        .hero-slide { position: relative; }
-        .gallery-marquee {
-            overflow: hidden;
-            position: relative;
-            padding: 28px 0;
-            scrollbar-width: none;
-            scrollbar-color: transparent transparent;
-            cursor: default;
-            touch-action: pan-y;
-            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-        }
-        .gallery-marquee::-webkit-scrollbar {
-            display: none;
-            width: 0;
-            height: 0;
-        }
-        .gallery-track {
-            display: flex;
-            align-items: center;
-            width: max-content;
-            min-width: 100%;
-            animation: gallery-scroll 48s linear infinite;
-            will-change: transform;
-        }
-        .gallery-marquee:hover .gallery-track,
-        .gallery-marquee:focus-within .gallery-track { animation-play-state: paused; }
-        @keyframes gallery-scroll { to { transform: translateX(-50%); } }
-        .gallery-slide-item {
-            flex: 0 0 auto;
-            width: auto;
-            max-width: 294px;
-            margin-right: 1rem;
-            background: transparent;
-            border: none;
-            overflow: visible;
-        }
-        .gallery-slide-item:nth-child(5n + 1) { transform: translateY(-17px) rotate(-2deg); }
-        .gallery-slide-item:nth-child(5n + 2) { transform: translateY(15px) rotate(2deg); }
-        .gallery-slide-item:nth-child(5n + 3) { transform: translateY(-5px) rotate(-1.5deg); }
-        .gallery-slide-item:nth-child(5n + 4) { transform: translateY(21px) rotate(2deg); }
-        .gallery-slide-item:nth-child(5n) { transform: translateY(-12px) rotate(-2deg); }
-        .gallery-slide-item img {
-            display: block;
-            width: auto;
-            height: 308px;
-            aspect-ratio: 3 / 4;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 8px 18px rgba(17, 17, 17, 0.18);
-        }
-        @media (max-width: 640px) {
-            .gallery-slide-item {
-                max-width: 154px;
-                margin-right: 0.55rem;
-            }
-            .gallery-slide-item img {
-                height: 196px;
-            }
-            .gallery-slide-item:nth-child(5n + 1) { transform: translateY(-12px) rotate(-1.7deg); }
-            .gallery-slide-item:nth-child(5n + 2) { transform: translateY(11px) rotate(1.7deg); }
-            .gallery-slide-item:nth-child(5n + 3) { transform: translateY(-4px) rotate(-1.3deg); }
-            .gallery-slide-item:nth-child(5n + 4) { transform: translateY(15px) rotate(1.7deg); }
-            .gallery-slide-item:nth-child(5n) { transform: translateY(-8px) rotate(-1.7deg); }
-            .gallery-marquee {
-                padding: 22px 0;
-            }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .hero-copy-motion, .gallery-track { animation: none; }
-            .gallery-marquee { overflow-x: auto; }
-        }
         a:focus-visible, button:focus-visible { outline: 2px solid #111111; outline-offset: 3px; }
         footer a:focus-visible, .hero-copy-motion a:focus-visible { outline-color: #ffffff; }
         .field {
@@ -203,47 +122,37 @@
         loadScript(function(){beTracker.t({hash:"d84d52199bf30a35cca0233e6cb5857c"})});
     </script>
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="atelier.css">
+    <link rel="preload" href="fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="editorial.css?v=slider2">
+    <script defer src="lookbook.js"></script>
+    <link rel="stylesheet" href="winter.css">
+    <script defer src="winter-looks.js"></script><script defer src="winter.js"></script>
 </head>
 <body class="site-theme bg-brand-bg text-brand-text flex flex-col min-h-screen selection:bg-brand-text selection:text-white">
 
     <!-- Header & Navigation -->
-    <header class="z-40 bg-brand-bg border-b border-brand-border/60">
-        <div class="bg-brand-text text-white text-[10px] md:text-[11px] uppercase tracking-widest py-2 px-4 flex justify-between items-center text-center">
-            <div class="hidden lg:block w-1/4"></div>
-            <p class="flex-1 font-light tracking-[0.15em] text-gray-200 truncate">
-                Bespoke Couture & Tailoring Atelier
-            </p>
-            <div class="hidden lg:flex justify-end items-center gap-1 w-1/4 text-[10px] text-gray-300">
-                <span>Location:</span>
-                <span class="font-medium">Ghana</span>
-            </div>
-        </div>
-
-        <nav class="bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/40 px-4 md:px-8 lg:px-12 py-3.5 md:py-4 flex items-center justify-between">
-            <div class="flex items-center space-x-3 md:hidden">
-                <button id="mobile-menu-btn" class="p-1.5 text-brand-text" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
+    <a class="rs-skip" href="#main">Skip to content</a>
+    <header class="mast">
+        <nav aria-label="Main">
+            <div class="mast-side"><button id="mobile-menu-btn" class="p-1.5 text-brand-text" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
                     </svg>
                 </button>
+                <a href="gallery.html">Gallery</a>
+                <a href="#bespoke">Bespoke</a>
+                <a href="#atelier">Our atelier</a>
             </div>
-
-            <a href="#" aria-label="REMAGSTYLE home" class="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0">
-                <img src="image/Logo.png" alt="REMAGSTYLE" width="512" height="512" fetchpriority="high" decoding="async" class="absolute left-1/2 top-1/2 z-10 h-32 w-32 -translate-x-1/2 -translate-y-1/2 scale-[1.69] object-contain sm:h-36 sm:w-36" />
-            </a>
-
-            <div class="hidden md:flex items-center space-x-6 lg:space-x-8 text-[11px] lg:text-[12px] font-medium tracking-[0.18em] uppercase text-brand-text">
-                <a href="gallery.html" class="hover:opacity-50 transition-opacity">GALLERY</a>
-                <a href="track-order.html" class="hover:opacity-50 transition-opacity">TRACK ORDER</a>
-                <a href="#footer" class="hover:opacity-50 transition-opacity">CONTACT</a>
-            </div>
-
-            <div class="flex items-center space-x-3 sm:space-x-4 text-brand-text">
+            <a href="index.html" class="wordmark" aria-label="REMAGSTYLE home">REMAGSTYLE</a>
+            <div class="mast-side">
+                <a href="track-order.html">Track order</a>
+                <a href="#footer">Contact</a>
                 <button id="open-account-btn" class="p-1.5 hover:opacity-60 transition-opacity flex items-center gap-1.5 group" aria-label="Account">
                     <svg class="w-5 h-5 text-brand-text transition-transform group-hover:scale-105" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
                     </svg>
-                    <span id="nav-user-status" class="hidden lg:inline text-[10px] tracking-[0.15em] uppercase font-medium">Sign In / Sign Up</span>
+                    <span id="nav-user-status" class="hidden lg:inline text-[10px] tracking-[0.15em] uppercase font-medium">Account</span>
                 </button>
             </div>
         </nav>
@@ -274,79 +183,58 @@
         </svg>
     </button>
 
-    <main class="flex-1">
-        <!-- Hero Section -->
-        <section class="relative w-full min-h-[460px] sm:min-h-[540px] md:min-h-[620px] lg:h-[calc(100svh-100px)] flex items-center bg-[#D6D2CA] overflow-hidden">
-            <div class="absolute inset-0 z-0">
-                <img 
-                            src="image/hero.jpg"
-                            fetchpriority="high"
-                            decoding="async"
-                    alt="Woman in a champagne tulle gown with a gold sequined corset bodice, holding a dried-flower bouquet in front of a pink tufted sofa"
-                    width="1376" height="768"
-                    class="w-full h-full object-cover object-top"
-                />
-                <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/10"></div>
-            </div>
-
-            <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 w-full py-10 md:py-0">
-                <div class="hero-copy-motion max-w-sm sm:max-w-lg lg:max-w-xl">
-                    <div id="hero-slider" class="hero-slider">
-                        <div class="hero-slide">
-                            <p class="text-[11px] sm:text-xs tracking-[0.25em] uppercase font-light">Accra, Ghana</p>
-                            <h1 class="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.1]">Your Style.<br/>Your Story.</h1>
-                            <p class="mt-4 max-w-md text-sm sm:text-base font-light leading-relaxed">
-                                REMAGSTYLE is an Accra-based luxury couture house specializing in bespoke African fashion, modern Kente garments, and custom tailored designs.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <a href="client-dashboard.html" id="order-now-btn" class="inline-flex min-h-[44px] items-center justify-center bg-white px-7 py-3 text-[11px] font-medium tracking-[0.2em] uppercase text-brand-text transition-colors hover:bg-brand-bg">
-                            Order Now
-                        </a>
-                        <a href="appointment.html" class="inline-flex min-h-[44px] items-center justify-center border border-white/80 px-7 py-3 text-[11px] font-medium tracking-[0.2em] uppercase text-white transition-colors hover:bg-white hover:text-brand-text">
-                            Book an Appointment
-                        </a>
-                    </div>
+    <main id="main">
+    <section class="cover" aria-labelledby="cover-heading">
+        <div class="cover-info">
+            <div class="cover-text">
+                <p class="rs-label">Accra, Ghana</p>
+                <h1 id="cover-heading">Bespoke<br><em>Couture</em></h1>
+                <p class="intro">Contemporary African fashion, cut and sewn to your measurements in our Accra atelier.</p>
+                <div class="cover-actions">
+                    <a class="rs-btn" href="gallery.html">Explore gallery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+                    <a class="rs-link" href="appointment.html">Book a consultation</a>
                 </div>
             </div>
-        </section>
-
-        <!-- Live Gallery Section -->
-        <section id="gallery-section" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 md:py-20">
-            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2">
-                <span class="text-[10px] sm:text-xs tracking-[0.25em] uppercase font-light text-brand-muted">Atelier Archive</span>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-brand-text">Live Gallery</h2>
-                <p class="text-sm font-light text-brand-muted">
-                    Explore curated designs from our bespoke tailoring collection.
-                </p>
+            <div class="look-controls" role="group" aria-label="Featured looks" hidden>
+                <button type="button" aria-controls="look" aria-label="Previous look"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+                <button type="button" aria-controls="look" aria-label="Next look"><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+                <span class="counter" aria-hidden="true"><b>01</b><span></span>03</span>
             </div>
+        </div>
+        <span id="announce" role="status" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap"></span>
+        <figure id="look">
+            <picture class="adaptive"><source media="(max-width: 767px)" type="image/avif" srcset="image/web/hero2-mobile.avif"><img id="portrait" src="image/hero2.jpg" srcset="image/web/hero2-400.webp 400w, image/web/hero2-720.webp 720w, image/web/hero2-1080.webp 1080w, image/web/hero2-1440.webp 1440w" sizes="(max-width:767px) 100vw, 53vw" width="1440" height="1799" alt="A woman in copper sequins beside a red beaded bodice in the atelier" fetchpriority="high"></picture>
+        </figure>
+    </section>
 
-            <div id="gallery-grid" class="gallery-marquee" role="region" aria-label="Gallery carousel">
-                <div class="gallery-track">
-                    <div class="gallery-slide-item"><img src="image/2.jpg" width="1080" height="1347" loading="lazy" decoding="async" alt="Woman in a pink and red patterned dress with a ruffled shoulder" /></div>
-                    <div class="gallery-slide-item"><img src="image/3.jpg" width="1440" height="1797" loading="lazy" decoding="async" alt="Woman in a short red sequined dress with sheer lace sleeves" /></div>
-                    <div class="gallery-slide-item"><img src="image/4.jpg" width="1170" height="1559" loading="lazy" decoding="async" alt="Woman in a cream corset-style gown with a sheer tulle train, holding dried flowers" /></div>
-                    <div class="gallery-slide-item"><img src="image/5.jpg" width="1170" height="1460" loading="lazy" decoding="async" alt="Smiling woman in an orange satin dress and a magenta head wrap" /></div>
-                    <div class="gallery-slide-item"><img src="image/6.jpg" width="1440" height="1797" loading="lazy" decoding="async" alt="Man in a white traditional outfit with an orange embroidered front panel" /></div>
-                    <div class="gallery-slide-item" aria-hidden="true"><img src="image/2.jpg" width="1080" height="1347" loading="lazy" decoding="async" alt="" /></div>
-                    <div class="gallery-slide-item" aria-hidden="true"><img src="image/3.jpg" width="1440" height="1797" loading="lazy" decoding="async" alt="" /></div>
-                    <div class="gallery-slide-item" aria-hidden="true"><img src="image/4.jpg" width="1170" height="1559" loading="lazy" decoding="async" alt="" /></div>
-                    <div class="gallery-slide-item" aria-hidden="true"><img src="image/5.jpg" width="1170" height="1460" loading="lazy" decoding="async" alt="" /></div>
-                    <div class="gallery-slide-item" aria-hidden="true"><img src="image/6.jpg" width="1440" height="1797" loading="lazy" decoding="async" alt="" /></div>
-                </div>
-            </div>
-
-            <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a href="gallery.html" class="inline-flex min-h-[44px] items-center justify-center border border-brand-text bg-brand-text px-7 py-3 text-[11px] font-medium tracking-[0.2em] uppercase text-white transition-colors hover:bg-transparent hover:text-brand-text">
-                    View Full Gallery
-                </a>
-                <a href="https://www.instagram.com/remagstyle/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center justify-center border border-brand-text px-7 py-3 text-[11px] font-medium tracking-[0.2em] uppercase text-brand-text transition-colors hover:bg-brand-text hover:text-white">
-                    View More on Instagram
-                </a>
-            </div>
-        </section>
-    </main>
+    <section id="gallery-section" class="edit">
+        <div class="edit-heading"><h2 class="rs-title">The <em>Atelier Edit</em></h2>
+        <a class="rs-link" href="gallery.html">View gallery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+        <div class="edit-grid">
+            <a href="gallery.html?look=piece-hV0Foch5szVuuk724dFW"><figure><picture class="adaptive"><img src="image/web/evening-800.webp" srcset="image/web/evening-420.webp 420w, image/web/evening-800.webp 800w, image/web/evening-1280.webp 1280w" sizes="(max-width:767px) 90vw, 29vw" decoding="async" loading="lazy" width="800" height="1067" alt="Black embroidered evening gown on marble steps"></picture></figure>Eveningwear <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a href="gallery.html?look=kente"><figure><picture class="adaptive"><source media="(max-width: 767px)" type="image/avif" srcset="image/web/hero3-mobile.avif"><img src="image/hero%203.jpg" srcset="image/web/hero3-400.webp 400w, image/web/hero3-720.webp 720w, image/web/hero3-1080.webp 1080w" sizes="(max-width:767px) 100vw, 29vw" fetchpriority="low" decoding="async" loading="lazy" width="1170" height="1462" alt="Kente bodice and a sculptural black train"></picture></figure>Modern Kente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a href="gallery.html?look=tailoring"><figure><picture class="adaptive"><source media="(max-width: 767px)" type="image/avif" srcset="image/web/1-mobile.avif"><img src="image/1.jpg" srcset="image/web/1-400.webp 400w, image/web/1-720.webp 720w, image/web/1-1080.webp 1080w" sizes="(max-width:767px) 100vw, 29vw" fetchpriority="low" decoding="async" loading="lazy" width="1440" height="1747" alt="Two tailored suits in patterned fabrics"></picture></figure>Menswear <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
+    </section>
+    <section id="bespoke" class="story">
+        <picture class="adaptive"><source media="(max-width: 767px)" type="image/avif" srcset="image/web/4-mobile.avif"><img src="image/4.jpg" srcset="image/web/4-400.webp 400w, image/web/4-720.webp 720w, image/web/4-1080.webp 1080w" sizes="(max-width:767px) 100vw, 46vw" fetchpriority="low" decoding="async" loading="lazy" alt="Coordinating crimson suit and floral dress" width="1170" height="1559"></picture>
+        <div>
+            <p class="rs-label">Bespoke tailoring</p>
+            <h2 class="rs-title">Made for <em>you</em></h2>
+            <p class="intro">Tell us what you are dressing for. Share a reference, choose a silhouette and send your measurements, or meet with us in the atelier.</p>
+            <div class="cover-actions"><a href="client-dashboard.html" id="order-now-btn" class="rs-btn">Start an order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a class="rs-link" href="guest-order.html">Order as a guest</a></div>
+        </div>
+    </section>
+    <section id="atelier" class="edit studio">
+        <div><p class="rs-label">Our atelier</p>
+            <h2 class="rs-title">From Accra, <em>by hand</em></h2>
+            <p class="intro">At REMAGSTYLE, the fabric sets the direction. A woven Kente pattern can shape a bodice, while a line of beadwork draws the eye along a seam. We tailor each piece around the person wearing it.</p>
+            <a class="rs-link" href="appointment.html">Request a fitting <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
+        <picture class="adaptive"><source media="(max-width: 767px)" type="image/avif" srcset="image/web/5-mobile.avif"><img src="image/5.jpg" srcset="image/web/5-400.webp 400w, image/web/5-720.webp 720w, image/web/5-1080.webp 1080w" sizes="(max-width:767px) 100vw, 46vw" fetchpriority="low" decoding="async" width="1170" height="1460" loading="lazy" alt="Portrait showing the beaded neckline of a copper gown"></picture>
+    </section>
+</main>
 
     <footer id="footer" class="bg-brand-text text-white">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
@@ -409,7 +297,7 @@
         </div>
     </footer>
 
-    <div id="auth-success-toast" class="hidden fixed right-5 top-5 z-[60] max-w-xs border border-green-200 bg-green-50 px-4 py-3 text-[11px] text-green-800 shadow-lg" role="status" aria-live="polite"></div>
+    <div role="status" id="auth-success-toast" class="hidden fixed right-5 top-5 z-[60] max-w-xs border border-green-200 bg-green-50 px-4 py-3 text-[11px] text-green-800 shadow-lg" role="status" aria-live="polite"></div>
 
 <!-- Firebase Auth Drawer -->
     <div id="account-drawer" class="fixed inset-0 z-50 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="account-drawer-title" inert>
@@ -423,16 +311,16 @@
                 </button>
             </div>
 
-            <div id="auth-error-msg" class="hidden mx-6 mt-4 p-3 bg-red-50 border border-red-200 text-red-700 text-[11px]"></div>
+            <div role="alert" id="auth-error-msg" class="hidden mx-6 mt-4 p-3 bg-red-50 border border-red-200 text-red-700 text-[11px]"></div>
 
             <div id="auth-forms-container" class="p-6 flex-1 flex flex-col justify-between">
                 <div>
                     <div class="flex border-b border-brand-border mb-6" role="tablist">
-                        <button id="tab-signin-btn" type="button" role="tab" aria-selected="true" class="flex-1 pb-3 text-xs tracking-[0.2em] uppercase font-medium border-b-2 border-brand-text text-brand-text">Sign In</button>
-                        <button id="tab-signup-btn" type="button" role="tab" aria-selected="false" class="flex-1 pb-3 text-xs tracking-[0.2em] uppercase font-medium border-b-2 border-transparent text-brand-muted">Create Account</button>
+                        <button id="tab-signin-btn" aria-controls="signin-panel" type="button" role="tab" aria-selected="true" class="flex-1 pb-3 text-xs tracking-[0.2em] uppercase font-medium border-b-2 border-brand-text text-brand-text">Sign In</button>
+                        <button id="tab-signup-btn" aria-controls="signup-panel" tabindex="-1" type="button" role="tab" aria-selected="false" class="flex-1 pb-3 text-xs tracking-[0.2em] uppercase font-medium border-b-2 border-transparent text-brand-muted">Create Account</button>
                     </div>
 
-                    <form id="signin-form" class="space-y-4">
+                    <div id="signin-panel" class="" role="tabpanel" aria-labelledby="tab-signin-btn"><form id="signin-form" aria-labelledby="tab-signin-btn" class="space-y-4">
                         <div>
                             <label for="signin-email" class="block text-[11px] tracking-[0.2em] uppercase mb-1.5 text-brand-muted">Email</label>
                             <input type="email" id="signin-email" autocomplete="email" required placeholder="name@example.com" class="field" />
@@ -441,11 +329,13 @@
                             <label for="signin-password" class="block text-[11px] tracking-[0.2em] uppercase mb-1.5 text-brand-muted">Password</label>
                             <input type="password" id="signin-password" autocomplete="current-password" required placeholder="••••••••" class="field" />
                         </div>
+                        <button type="button" id="reset-password" aria-describedby="reset-status">Forgot password?</button>
+                        <p id="reset-status" role="status" aria-live="polite"></p>
                         <button type="submit" class="w-full mt-4 min-h-[44px] py-3 bg-brand-text text-white text-[11px] font-medium tracking-[0.2em] uppercase transition-colors hover:bg-black/80">Sign In</button>
                         <a href="guest-order.html" class="mt-5 block border border-brand-text px-4 py-3 text-center text-[11px] font-medium tracking-[0.2em] uppercase text-brand-text transition-colors hover:bg-brand-text hover:text-white">Order as a Guest</a>
-                    </form>
+                    </form></div>
 
-                    <form id="signup-form" class="space-y-4 hidden">
+                    <div id="signup-panel" class="hidden" role="tabpanel" aria-labelledby="tab-signup-btn"><form id="signup-form" aria-labelledby="tab-signup-btn" class="space-y-4">
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label for="signup-fname" class="block text-[11px] tracking-[0.2em] uppercase mb-1.5 text-brand-muted">First Name</label>
@@ -465,7 +355,7 @@
                             <input type="password" id="signup-password" autocomplete="new-password" minlength="6" required placeholder="At least 6 characters" class="field" />
                         </div>
                         <button type="submit" class="w-full mt-4 min-h-[44px] py-3 bg-brand-text text-white text-[11px] font-medium tracking-[0.2em] uppercase transition-colors hover:bg-black/80">Create Account</button>
-                    </form>
+                    </form></div>
                 </div>
             </div>
 
@@ -559,7 +449,8 @@
         import { 
             getAuth, 
             createUserWithEmailAndPassword, 
-            signInWithEmailAndPassword, 
+            signInWithEmailAndPassword,
+            sendPasswordResetEmail,
             signOut, 
             onAuthStateChanged, 
             updateProfile 
@@ -690,7 +581,7 @@
             accountDrawer.removeAttribute('inert');
             document.body.classList.add('overflow-hidden');
             accountDrawer.classList.remove('pointer-events-none');
-            setTimeout(() => closeAccountBtn.focus(), 60);
+            closeAccountBtn.focus({preventScroll:true});
             accountOverlay.classList.remove('opacity-0', 'pointer-events-none');
             accountOverlay.classList.add('opacity-100');
             accountPanel.classList.remove('translate-x-full');
@@ -701,9 +592,11 @@
             accountOverlay.classList.add('opacity-0', 'pointer-events-none');
             accountPanel.classList.add('translate-x-full');
             accountDrawer.setAttribute('inert', '');
+            document.getElementById('signin-password').value='';
+            document.getElementById('signup-password').value='';
             document.body.classList.remove('overflow-hidden');
             if (lastFocusedElement && lastFocusedElement.focus) lastFocusedElement.focus();
-            setTimeout(() => accountDrawer.classList.add('pointer-events-none'), 300);
+            setTimeout(() => { if (accountDrawer.hasAttribute('inert')) accountDrawer.classList.add('pointer-events-none'); }, 300);
         }
 
         openAccountBtn.addEventListener('click', () => openAccount());
@@ -725,6 +618,9 @@
 
         // Tabs
         const setActiveAuthTab = (activeButton, inactiveButton) => {
+            activeButton.tabIndex=0;
+            inactiveButton.tabIndex=-1;
+            authErrorMsg.classList.add('hidden');
             activeButton.setAttribute('aria-selected', 'true');
             inactiveButton.setAttribute('aria-selected', 'false');
             activeButton.classList.add('border-brand-text', 'text-brand-text');
@@ -734,15 +630,46 @@
         };
 
         tabSigninBtn.addEventListener('click', () => {
-            signinForm.classList.remove('hidden');
-            signupForm.classList.add('hidden');
+            signinForm.parentElement.classList.remove('hidden');
+            signupForm.parentElement.classList.add('hidden');
             setActiveAuthTab(tabSigninBtn, tabSignupBtn);
         });
 
         tabSignupBtn.addEventListener('click', () => {
-            signupForm.classList.remove('hidden');
-            signinForm.classList.add('hidden');
+            signupForm.parentElement.classList.remove('hidden');
+            signinForm.parentElement.classList.add('hidden');
             setActiveAuthTab(tabSignupBtn, tabSigninBtn);
+        });
+
+        const resetButton = document.getElementById('reset-password');
+        const resetStatus = document.getElementById('reset-status');
+        const emailField = document.getElementById('signin-email');
+        resetButton.addEventListener('click', async () => {
+            if (!emailField.reportValidity()) return;
+            resetButton.disabled = true;
+            resetStatus.textContent = 'Requesting a reset link...';
+            try {
+                await sendPasswordResetEmail(auth,emailField.value.trim());
+                resetStatus.textContent = 'If this address has an account, check your inbox and spam folder for a reset link.';
+                setTimeout(()=>{ resetButton.disabled=false; },60000);
+            } catch(error) {
+                resetStatus.textContent = error.code === 'auth/user-not-found'
+                    ? 'If this address has an account, check your inbox and spam folder for a reset link.'
+                    : 'We could not request a link right now. Please try again later.';
+                resetButton.disabled=false;
+            }
+        });
+        accountDrawer.addEventListener('keydown',event=>{
+            if (event.key==='Tab') {
+                const nodes=[...accountDrawer.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled)')].filter(n=>n.offsetWidth && n.tabIndex>=0);
+                if (event.shiftKey && document.activeElement===nodes[0]) {event.preventDefault();nodes.at(-1).focus();}
+                else if (!event.shiftKey && document.activeElement===nodes.at(-1)) {event.preventDefault();nodes[0].focus();}
+            }
+            if(event.target.getAttribute('role')==='tab' && ['ArrowLeft','ArrowRight'].includes(event.key)){
+                event.preventDefault();
+                const other=event.target===tabSigninBtn?tabSignupBtn:tabSigninBtn;
+                other.click();other.focus();
+            }
         });
 
         // Sign Up
@@ -768,7 +695,7 @@
             } catch (error) {
                 showAuthError(error.code === 'auth/email-already-in-use'
                     ? 'This email already has an account. Please use the Sign In tab.'
-                    : error.message);
+                    : 'We could not finish registration. Please check your details or try signing in.');
             }
         });
 
@@ -793,9 +720,9 @@
         onAuthStateChanged(auth, (user) => {
             try { localStorage.setItem('remag_signed_in', user && !user.isAnonymous ? '1' : '0'); } catch (e) { /* the bottom bar then uses its safe default */ }
             stopInactivityLogout?.();
-            if (user) {
+            if (user && !user.isAnonymous) {
                 const name = user.displayName || user.email?.split('@')[0] || 'Client';
-                navUserStatus.textContent = user.isAnonymous ? 'Sign In / Sign Up' : name.split(' ')[0];
+                navUserStatus.textContent = user.isAnonymous ? 'Account' : name.split(' ')[0];
                 authFormsContainer.classList.add('hidden');
                 userDashboardContainer.classList.remove('hidden');
                 userDisplayName.textContent = `Welcome back, ${name}`;
@@ -808,7 +735,7 @@
                     });
                 }
             } else {
-                navUserStatus.textContent = 'Sign In / Sign Up';
+                navUserStatus.textContent = 'Account';
                 authFormsContainer.classList.remove('hidden');
                 userDashboardContainer.classList.add('hidden');
             }
