@@ -300,7 +300,7 @@
             tile.addEventListener('animationend', () => tile.classList.add('settled'), { once: true });
             tile.setAttribute('aria-label', `${item.kind === 'video' ? 'Play video' : 'View photo'}${item.caption ? `: ${item.caption}` : ''}`);
             const picture = document.createElement('img');
-            if(item.thumb.startsWith('image/')){
+            if(item.thumb.startsWith('image/') && item.thumb.endsWith('.jpg')){
                 const base = item.thumb.slice(6,-4).replace('%20','');
                 picture.sizes='(max-width:767px) 44vw, (max-width:1200px) 30vw, 22vw';
                 picture.srcset=[400,720,1080].map(w=>'image/web/'+base+'-'+w+'.webp '+w+'w').join(', ');
@@ -309,7 +309,20 @@
             picture.alt = item.alt || item.caption || `RemagStyle design ${index + 1}`;
             picture.loading = 'lazy';
             picture.decoding = 'async';
-            picture.addEventListener('error', () => picture.remove());
+            const backups=item.kind==='video'
+                ? [item.thumb.replace('so_0,c_limit,w_600,f_jpg,q_auto/','')]
+                : [item.full];
+            picture.addEventListener('error', () => {
+                picture.removeAttribute('srcset');
+                if(backups.length){
+                    picture.src=backups.shift();
+                    return;
+                }
+                const retry=document.createElement('span');
+                retry.textContent='Preview unavailable · Open design';
+                retry.style.cssText='display:block;padding:16px;font-size:14px;color:#602332';
+                picture.replaceWith(retry);
+            });
             tile.append(picture);
             if (item.kind === 'video') {
                 const badge = document.createElement('span');
@@ -474,8 +487,18 @@
                 media.onclick = $('zoom').onclick;
                 media.alt = item.alt || item.caption || 'REMAGSTYLE design';
                 media.decoding = 'async';
-                media.src = item.full;
-                media.addEventListener('error', () => { if (!media.src.endsWith(item.thumb)) media.src = item.thumb; });
+                // Keep the already loaded tile visible while the larger image downloads.
+                const tileImage=tiles.get(item)?.querySelector('img');
+                const preview=tileImage?.naturalWidth ? tileImage.currentSrc : '';
+                if(preview && preview!==new URL(item.full,location.href).href){
+                    media.src=preview;
+                    const full=new Image();
+                    full.onload=()=>{if(media.parentElement===stage)media.src=item.full;};
+                    full.src=item.full;
+                }else{
+                    media.src=item.full;
+                    media.addEventListener('error',()=>{media.src=item.thumb;},{once:true});
+                }
             }
             stage.append(media);
             const label = item.collectionId ? collectionLabel(item.collectionId) : '';
@@ -586,15 +609,56 @@
         });
 
         const remote = source();
-        const deadline = new Promise(resolve=>setTimeout(()=>resolve(null),8000));
+        // Only read public catalogue metadata. A slow SDK connection gets an
+        // independent HTTP path without discarding a late successful response.
+        async function publicList(name, signal) {
+            if (!['gallery','galleryCollections'].includes(name)) throw Error('Unknown catalogue');
+            const endpoint = new URL('https://firestore.googleapis.com/v1/projects/remagstyle-43b41/databases/(default)/documents/'+name);
+            endpoint.searchParams.set('pageSize','1000');
+            const records=[];
+            let token;
+            do {
+                if (token) endpoint.searchParams.set('pageToken',token);
+                const res=await fetch(endpoint,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+                if (!res.ok) throw Error('Catalogue unavailable');
+                const page=await res.json();
+                for(const record of page.documents||[]){
+                    const fields=record.fields||{};
+                    const data={};
+                    for(const field of ['publicId','resourceType','format','caption','collectionId','name','width','height']){
+                        const value=fields[field];
+                        data[field]=value?.stringValue??value?.integerValue??value?.doubleValue;
+                    }
+                    data.createdAt={toMillis:()=>Date.parse(fields.createdAt?.timestampValue)||0};
+                    records.push({id:record.name.split('/').pop(),data});
+                }
+                token=page.nextPageToken;
+            } while(token);
+            return records;
+        }
         async function readList(name) {
+            const controller=new AbortController();
+            let retry,deadline;
             try {
-                const list=await Promise.race([remote.then(fetchList=>fetchList(name)),deadline]);
-                if(!list) return [];
-                return list.docs.map((record) => ({ id: record.id, data: record.data() }));
-            } catch (error) {
-                console.error(`Could not load "${name}".`, error);
+                const sdk=remote.then(fetchList=>fetchList(name)).then(list=>list.docs.map(record=>({id:record.id,data:record.data()})));
+                const backup=new Promise((resolve,reject)=>{
+                    let started=false;
+                    const start=()=>{
+                        if(started||controller.signal.aborted)return;
+                        started=true;
+                        publicList(name,controller.signal).then(resolve,reject);
+                    };
+                    retry=setTimeout(start,3500);
+                    sdk.catch(()=>{clearTimeout(retry);if(!controller.signal.aborted)start();});
+                });
+                const timeout=new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('Catalogue timeout')),30000);});
+                return await Promise.race([Promise.any([sdk,backup]),timeout]);
+            } catch {
                 return [];
+            } finally {
+                clearTimeout(retry);
+                clearTimeout(deadline);
+                controller.abort();
             }
         }
 
