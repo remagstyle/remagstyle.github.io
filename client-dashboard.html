@@ -20,9 +20,6 @@
     <title>Client Dashboard | REMAGSTYLE</title>
     <meta name="robots" content="noindex, follow">
     <link rel="icon" type="image/png" href="image/Logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background: #F9F8F6; color: #111111; -webkit-font-smoothing: antialiased; }
         .font-serif { font-family: 'Cormorant Garamond', serif; }
@@ -44,18 +41,14 @@
     <script src="terms-consent.js" defer></script>
     <script src="bottom-nav.js" defer></script>
     <link rel="stylesheet" href="css/client-dashboard.css">
+    <link rel="stylesheet" href="atelier.css">
+    <link rel="stylesheet" href="client.css">
 </head>
-<body class="site-theme min-h-screen bg-brand-bg text-brand-text">
+<body class="client site-theme min-h-screen bg-brand-bg text-brand-text">
     <header class="border-b border-brand-border/60 bg-brand-bg/95 backdrop-blur-md">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-            <a href="index.html" aria-label="REMAGSTYLE home" class="flex items-center gap-3">
-                <img src="image/Logo.png" width="512" height="512" alt="REMAGSTYLE" decoding="async" class="h-14 w-14 object-contain">
-                <span class="hidden text-[10px] font-medium uppercase tracking-[0.2em] sm:inline">Client Dashboard</span>
-            </a>
-            <div class="hidden items-center gap-4 lg:flex">
-                <a href="index.html" class="text-[10px] font-medium uppercase tracking-[0.18em] text-brand-text transition-opacity hover:opacity-50">Back to site</a>
-                <button type="button" class="signout-btn border border-brand-text px-4 py-2 text-[10px] font-medium uppercase tracking-[0.18em] transition-colors hover:bg-brand-text hover:text-white">Sign Out</button>
-            </div>
+            <a href="index.html" class="brand-name">REMAGSTYLE</a>
+            <div class="member-nav"><a href="gallery.html">Gallery</a><a href="appointment.html">Book a consultation</a><button class="signout-btn">Sign out</button></div>
             <button id="mobile-menu-btn" type="button" class="p-2 text-brand-text lg:hidden" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
@@ -86,28 +79,23 @@
     </button>
 
     <main id="top" class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
-        <section class="relative mb-10 overflow-hidden rounded-xl bg-[#D6D2CA] px-6 py-10 shadow-[0_36px_84px_rgba(0,0,0,0.58)] sm:px-10 sm:py-16 lg:px-12 lg:py-20">
-            <div class="absolute inset-0">
-                <img src="image/hero%203.jpg" width="1170" height="1462" alt="REMAGSTYLE Luxury Collection" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-center brightness-[0.97]">
-                <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-black/10"></div>
-            </div>
-            <div class="relative z-10 sm:flex sm:items-end sm:justify-between sm:gap-8">
-                <div class="text-reveal">
-                    <p class="text-[10px] font-medium uppercase tracking-[0.25em] text-white/90">Private Client Portal</p>
-                    <h1 id="user-display-name" class="mt-2 font-serif text-4xl font-light text-white sm:text-5xl">Welcome</h1>
-                    <p id="user-display-email" class="mt-2 text-xs font-light text-white/90">Loading your account...</p>
-                </div>
-                <p class="mt-5 max-w-sm text-xs font-bold leading-6 text-white sm:mt-0">Submit your next bespoke request, keep your measurements together, and follow each order from atelier review to delivery.</p>
-            </div>
+        <section class="welcome">
+            <div><p class="rs-label">Private client</p>
+            <h1 id="user-display-name" class="rs-title">Your atelier</h1>
+            <p id="user-display-email" role="status">Loading your account...</p></div>
+            <button type="button" class="rs-btn" data-panel="new">Start an order <span aria-hidden="true">+</span></button>
         </section>
-
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)] lg:gap-14">
-            <section>
-                <div class="mb-5">
-                    <p class="text-[10px] font-medium uppercase tracking-[0.25em] text-brand-muted">Bespoke Orders</p>
-                    <h2 class="mt-1 font-serif text-3xl font-light">Create an order</h2>
-                </div>
-
+        <nav class="client-nav" aria-label="Client workspace">
+            <button data-panel="orders" aria-controls="client-orders" aria-current="page">Orders</button>
+            <button data-panel="measurements" aria-controls="client-measurements">Measurements</button>
+            <button data-panel="new" aria-controls="client-new">New order</button>
+            <button data-panel="settings" aria-controls="client-settings">Account</button>
+        </nav>
+        <div class="workspace">
+          <div class="panes">
+            <section id="client-new" hidden>
+                <p class="rs-label" id="order-progress">01 / 02 &nbsp; Your details</p>
+                <h2>Create an order</h2>
                 <form id="order-form" data-requires-terms class="space-y-5 border border-brand-border bg-white p-5 sm:p-7">
                     <div id="order-step-1" class="space-y-5">
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -139,6 +127,11 @@
                                 <option value="">Select a garment</option>
                             </select>
                         </div>
+                        <div id="profile-options" hidden>
+                            <label for="fit-source">Starting measurements</label>
+                            <select id="fit-source" class="w-full border border-brand-border bg-white px-3 py-3"></select>
+                            <p class="mt-2 text-sm">Review and edit the measurements on the next page. Your previous order stays unchanged.</p>
+                        </div>
                         <div>
                             <label for="order-occasion" class="mb-1 block text-[10px] uppercase tracking-[0.2em] text-brand-muted">Occasion</label>
                             <input type="text" id="order-occasion" required placeholder="Wedding, gala, ceremony" class="w-full border border-brand-border bg-brand-bg px-3.5 py-3 text-xs focus:border-brand-text focus:outline-none">
@@ -161,19 +154,22 @@
                 </form>
             </section>
 
-            <section>
-                <div class="mb-5 flex items-end justify-between gap-4">
-                    <div>
-                        <p class="text-[10px] font-medium uppercase tracking-[0.25em] text-brand-muted">Order Tracking</p>
-                        <h2 class="mt-1 font-serif text-3xl font-light">Your orders</h2>
-                    </div>
-                    <span id="orders-loading" class="text-[10px] text-brand-muted">Loading...</span>
+            <section id="client-orders">
+                <div class="pane-heading"><h2>Your orders</h2><span id="orders-loading" role="status">Loading...</span></div>
+                <div class="order-filters" hidden>
+                    <label>Find an order<input type="search" id="find-order" placeholder="Order number, garment or occasion"></label>
+                    <label>Status<select id="order-filter"><option value="">All statuses</option><option>Received</option><option>Reviewing</option><option>In progress</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select></label>
                 </div>
                 <div id="orders-list" class="space-y-4">
                     <p class="border border-dashed border-brand-border p-5 text-xs text-brand-muted">Your order history will appear here.</p>
                 </div>
             </section>
-            <section class="border-t border-brand-border pt-8">
+            <section id="client-measurements" hidden>
+                <h2>Measurement history</h2>
+                <p>Measurements from your orders, in centimetres. Check the date and fit before using them again.</p>
+                <div id="fit-history" aria-live="polite">Loading...</div>
+            </section>
+            <section id="client-settings" hidden>
                 <p class="text-[10px] font-medium uppercase tracking-[0.25em] text-brand-muted">Account</p>
                 <h2 class="mt-1 font-serif text-3xl font-light">Privacy &amp; account</h2>
                 <p class="mt-3 max-w-xl text-xs leading-6 text-brand-muted">You can permanently delete your login at any time. See our <a href="privacy.html" class="underline">Privacy Policy</a> and <a href="terms.html" class="underline">Terms</a>.</p>
@@ -182,10 +178,18 @@
                     <button type="button" id="delete-account-open" class="border border-red-300 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-red-700 transition-colors hover:bg-red-700 hover:text-white">Delete my account</button>
                 </div>
             </section>
+          </div>
+          <aside class="client-aside">
+            <img src="image/web/hero2-720.webp" width="720" height="900" alt="Hand-finished eveningwear at REMAGSTYLE">
+            <div><h2>Visit the atelier</h2>
+            <p>Bring a design reference or get help taking your measurements in Accra.</p>
+            <a href="appointment.html" class="rs-link">Request a consultation</a></div>
+            <a class="help-link" href="https://wa.me/233547850142" target="_blank" rel="noopener noreferrer">Contact the atelier on WhatsApp &#8599;</a>
+          </aside>
         </div>
     </main>
 
-    <div id="delete-account-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
+    <dialog id="delete-account-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" aria-modal="true" aria-labelledby="delete-account-title">
         <form id="delete-account-form" class="w-full max-w-md space-y-4 border border-brand-border bg-white p-6">
             <h2 id="delete-account-title" class="font-serif text-2xl font-light">Delete your account?</h2>
             <p class="text-xs leading-6 text-brand-muted">This permanently deletes your login and your saved profile. You will not be able to sign in again or see your order history here. For orders already placed, we keep the order and payment records we need to finish your garment and meet our legal and accounting duties. To have those removed too, email us after deleting your account.</p>
@@ -199,7 +203,7 @@
                 <button type="submit" id="delete-account-confirm" class="flex-1 bg-red-700 py-3 text-[10px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-red-800">Delete permanently</button>
             </div>
         </form>
-    </div>
+    </dialog>
 
     <div id="dashboard-toast" class="hidden fixed right-5 top-5 z-50 max-w-xs border border-green-200 bg-green-50 px-4 py-3 text-[11px] text-green-800 shadow-lg" role="status" aria-live="polite"></div>
 
@@ -441,7 +445,19 @@
             });
         }
 
+        let profiles=[];
+        const fitSource=document.getElementById('fit-source');
+        function updateProfiles(){
+            fitSource.replaceChildren(new Option('Take new measurements',''));
+            profiles.forEach((order,index)=>{
+                if(order.garment!==garment.value || (order.gender && order.gender!==customerGender.value))return;
+                const date=order.createdAt?.toDate?.().toLocaleDateString('en-GB');
+                fitSource.add(new Option([order.garment,date,order.orderNumber].filter(Boolean).join(' · '),String(index)));
+            });
+            document.getElementById('profile-options').hidden=fitSource.options.length<2;
+        }
         function updateMeasurementFlow() {
+            updateProfiles();
             const usesMeasurementPage = measurementGarments.includes(garment.value);
             document.getElementById('dashboard-measurements-next-btn').classList.toggle('hidden', !usesMeasurementPage);
             document.getElementById('dashboard-submit-btn').classList.toggle('hidden', usesMeasurementPage);
@@ -455,11 +471,14 @@
             stepTwoFields.forEach((field) => { field.disabled = false; });
             stepOne.classList.add('hidden');
             stepTwo.classList.remove('hidden');
+            document.getElementById('order-progress').textContent='02 / 02   Design details';
+            garment.focus();
         });
         document.getElementById('dashboard-back-btn').addEventListener('click', () => {
             stepTwoFields.forEach((field) => { field.disabled = true; });
             stepTwo.classList.add('hidden');
             stepOne.classList.remove('hidden');
+            document.getElementById('order-progress').textContent='01 / 02   Your details';
         });
         customerGender.addEventListener('change', updateGarmentOptions);
         customerGender.addEventListener('change', updateMeasurementFlow);
@@ -481,6 +500,8 @@
                     designBrief: document.getElementById('order-notes').value.trim(),
                     inspirationPhotos: uploadedPhotos(),
                     inspirationThumbs: thumbs,
+                    measurements: profiles[fitSource.value]?.measurements || {},
+                    clientUid: auth.currentUser?.uid || '',
                     customerEmail: auth.currentUser?.email || ''
                 }));
                 window.location.href = 'measurements.html';
@@ -585,6 +606,56 @@
             }
         }
 
+        const openPanel = (name,move=false) => {
+            if (!['new','orders','settings','measurements'].includes(name)) name='orders';
+            document.querySelectorAll('.panes>section').forEach(el=>el.hidden=el.id!=='client-'+name);
+            document.querySelectorAll('.client-nav button').forEach(button=>{
+                if(button.dataset.panel===name) button.setAttribute('aria-current','page');
+                else button.removeAttribute('aria-current');
+            });
+            history.replaceState(null,'','#'+name);
+            if(move){
+                const title=document.querySelector('#client-'+name+' h2');
+                title.tabIndex=-1;
+                title.focus({preventScroll:true});
+                title.scrollIntoView({block:'nearest'});
+            }
+        };
+        document.querySelector('main').addEventListener('click',event=>{
+            const action=event.target.closest('[data-panel]');
+            if(action)openPanel(action.dataset.panel,true);
+        });
+        openPanel(location.hash.slice(1));
+        const filterOrders=()=>{
+            const q=document.getElementById('find-order').value.trim().toLowerCase();
+            const status=document.getElementById('order-filter').value;
+            let count=0;
+            for(const card of ordersList.querySelectorAll('article')){
+                card.hidden=!!((status && card.dataset.status!==status)||!card.textContent.toLowerCase().includes(q));
+                if(!card.hidden)count++;
+            }
+            ordersLoading.textContent=count+' '+(count===1?'order':'orders');
+            document.getElementById('no-matches').hidden=count>0 || !ordersList.querySelector('article');
+        };
+        document.getElementById('find-order').addEventListener('input',filterOrders);
+        document.getElementById('order-filter').addEventListener('change',filterOrders);
+        const fitHistory=document.getElementById('fit-history');
+        const steps=['Received','Reviewing','In progress','Ready','Delivered'];
+        function progress(status){
+            if(!steps.includes(status))return '';
+            return '<ol class="stages" aria-label="Order progress">'+steps.map((step,i)=>
+                '<li '+(i===steps.indexOf(status)?'aria-current="step"':i<steps.indexOf(status)?'class="done"':'')+'>'+step+'</li>').join('')+'</ol>';
+        }
+        function renderFits(orders){
+            profiles=orders.filter(o=>o.measurements&&Object.values(o.measurements).some(n=>Number.isFinite(n)&&n>0));
+            updateProfiles();
+            fitHistory.innerHTML=orders.map(order=>{
+                const values=Object.entries(order.measurements||{}).filter(([,n])=>Number.isFinite(n)&&n>0);
+                if(!values.length)return '';
+                const date=order.createdAt?.toDate?.().toLocaleDateString('en-GB')||'';
+                return '<details><summary>'+escapeHtml([order.garment||'Measurements',date,order.orderNumber].filter(Boolean).join(' · '))+'</summary><dl>'+values.map(([k,v])=>'<div><dt>'+escapeHtml(k.replace(/([A-Z])/g,' $1'))+'</dt><dd>'+v+' cm</dd></div>').join('')+'</dl></details>';
+            }).join('')||'<p class="client-empty">Your first set of measurements will appear here after you submit a measured order.</p>';
+        }
         async function loadOrders(user) {
             ordersLoading.textContent = 'Loading...';
             try {
@@ -592,10 +663,13 @@
                 const snapshot = await getDocs(ordersQuery);
                 const orders = snapshot.docs.map((orderDocument) => ({ id: orderDocument.id, ...orderDocument.data() }));
                 orders.sort((first, second) => (second.createdAt?.toMillis?.() || 0) - (first.createdAt?.toMillis?.() || 0));
+                renderFits(orders);
+                document.querySelector('.order-filters').hidden=orders.length<2;
+                if(orders.length<2){document.getElementById('find-order').value='';document.getElementById('order-filter').value='';}
                 ordersLoading.textContent = `${orders.length} order${orders.length === 1 ? '' : 's'}`;
                 ordersList.innerHTML = orders.length ? orders.map((order) => {
                     const date = order.createdAt?.toDate?.().toLocaleDateString() || 'Just submitted';
-                    return `<article class="border border-brand-border bg-white p-5">
+                    return `<article data-status="${escapeHtml(order.status)}" class="border border-brand-border bg-white p-5">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <p class="text-[10px] uppercase tracking-[0.18em] text-brand-muted">${escapeHtml(order.orderNumber || 'Legacy order')}</p>
@@ -610,11 +684,16 @@
                         </div>
                         ${Array.isArray(order.inspirationPhotos) && order.inspirationPhotos.length ? `<p class="mt-3 text-[11px] text-brand-muted">${escapeHtml(order.inspirationPhotos.length)} inspiration photo${order.inspirationPhotos.length === 1 ? '' : 's'} sent to the atelier</p>` : ''}
                         ${order.adminMessage ? `<div class="mt-4 border-l-2 border-brand-text bg-brand-bg px-3 py-2 text-[11px] leading-5 text-brand-text"><span class="font-medium uppercase tracking-[0.12em]">Atelier update</span><br>${escapeHtml(order.adminMessage)}</div>` : ''}
+                        ${progress(order.status)}
                         ${renderPaymentBlock(order)}
+                        ${order.orderNumber ? '<a class="rs-link" href="track-order.html?order='+encodeURIComponent(order.orderNumber)+'">Track order &#8599;</a>' : ''}
                         ${['Cancelled', 'Delivered'].includes(order.status) || isPaidOrder(order) ? '' : `<button type="button" data-cancel-order="${escapeHtml(order.id)}" class="mt-4 border border-red-300 px-3 py-2 text-[10px] uppercase tracking-[0.15em] text-red-700 transition-colors hover:bg-red-700 hover:text-white">Cancel Order</button>`}
                     </article>`;
-                }).join('') : '<p class="border border-dashed border-brand-border p-5 text-xs text-brand-muted">No orders yet. Submit your first bespoke request.</p>';
+                 }).join('') : '<div class="client-empty"><h3>Your first piece</h3><p>Start a bespoke order to follow its progress here, from our first review to delivery.</p><button type="button" class="rs-link" data-panel="new">Create an order &rarr;</button></div>';
+                ordersList.insertAdjacentHTML('beforeend','<p id="no-matches" hidden>No orders match these filters.</p>');
+                filterOrders();
             } catch (error) {
+                fitHistory.textContent='Could not load measurement history. Reload to try again.';
                 ordersLoading.textContent = '';
                 ordersList.innerHTML = '<p class="border border-red-200 bg-red-50 p-5 text-xs text-red-700">We could not load your orders right now.</p>';
                 console.error('Unable to load orders:', error);
@@ -684,6 +763,8 @@
                 stepTwoFields.forEach((field) => { field.disabled = true; });
                 stepTwo.classList.add('hidden');
                 stepOne.classList.remove('hidden');
+            document.getElementById('order-progress').textContent='01 / 02   Your details';
+                openPanel('orders',true);
                 showOrderMessage('Your order request has been received.');
                 showToast('Order request submitted successfully.');
                 await loadOrders(user);
@@ -698,6 +779,7 @@
         });
 
         document.querySelectorAll('.signout-btn').forEach((button) => button.addEventListener('click', async () => {
+            try {sessionStorage.removeItem('remagstyle-order-draft');} catch {}
             await signOut(auth);
             window.location.href = 'index.html';
         }));
@@ -713,10 +795,13 @@
             deleteModal.classList.toggle('flex', open);
             deleteMessage.classList.add('hidden');
             deletePassword.value = '';
-            if (open) deletePassword.focus();
+            document.body.classList.toggle('overflow-hidden',open);
+            if(open){deleteModal.showModal();deletePassword.focus();}
+            else {deleteModal.close();document.getElementById('delete-account-open').focus();}
         };
         document.getElementById('delete-account-open').addEventListener('click', () => setDeleteModal(true));
         document.getElementById('delete-account-cancel').addEventListener('click', () => setDeleteModal(false));
+        deleteModal.addEventListener('cancel',event=>{event.preventDefault();if(!deleteConfirm.disabled)setDeleteModal(false);});
         deleteModal.addEventListener('click', (event) => { if (event.target === deleteModal) setDeleteModal(false); });
         deleteForm.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -785,7 +870,8 @@
             try { localStorage.setItem('remag_signed_in', user && !user.isAnonymous ? '1' : '0'); } catch (e) { /* the bottom bar then uses its safe default */ }
             stopInactivityLogout?.();
             if (!user || user.isAnonymous) {
-                window.location.href = 'index.html';
+                ordersList.replaceChildren();fitHistory.replaceChildren();
+                window.location.href = 'index.html#account';
                 return;
             }
             stopInactivityLogout = startInactivityLogout(auth, signOut, () => {

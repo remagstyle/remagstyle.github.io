@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="private-access.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8TBKRB31MY"></script>
     <script>
@@ -20,21 +22,24 @@
     <title>Track Order | REMAGSTYLE</title>
     <meta name="robots" content="noindex, follow">
     <link rel="icon" type="image/png" href="image/Logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>body { font-family: 'Inter', sans-serif; } .font-serif { font-family: 'Cormorant Garamond', serif; }</style>
     <link rel="stylesheet" href="site-theme.css">
     <script src="bottom-nav.js" defer></script>
     <link rel="stylesheet" href="css/track-order.css">
+    <link rel="stylesheet" href="atelier.css">
+    <link rel="stylesheet" href="winter.css">
+    <script defer src="winter.js"></script>
 </head>
 <body class="site-theme min-h-screen bg-brand-bg text-brand-text">
     <header class="border-b border-brand-border/60 bg-brand-bg/95"><nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12"><a href="index.html" aria-label="REMAGSTYLE home"><img src="image/Logo.png" width="512" height="512" alt="REMAGSTYLE" class="h-14 w-14 object-contain"></a><div class="flex items-center gap-4"><a href="guest-order.html" class="text-[10px] font-medium uppercase tracking-[0.18em] hover:opacity-50">Place Order</a><a href="index.html" class="text-[10px] font-medium uppercase tracking-[0.18em] hover:opacity-50">Back to site</a></div></nav></header>
     <main class="mx-auto max-w-2xl px-5 py-16 sm:px-8 sm:py-24"><div class="mb-8 text-center"><p class="text-[10px] font-medium uppercase tracking-[0.25em] text-brand-muted">Order Tracking</p><h1 class="mt-2 font-serif text-5xl font-light">Find your order</h1><p class="mx-auto mt-3 max-w-md text-xs leading-6 text-brand-muted">Enter the special order number from your confirmation. Account and guest orders use the same tracking form.</p></div><form id="track-form" class="flex flex-col gap-3 sm:flex-row"><input id="order-number" required placeholder="RS-2026-XXXXXXXX" class="min-w-0 flex-1 border border-brand-border bg-white px-4 py-3 text-xs uppercase tracking-[0.12em] focus:border-brand-text focus:outline-none"><button class="bg-brand-text px-6 py-3 text-[10px] font-medium uppercase tracking-[0.2em] text-white hover:bg-black/80">Track Order</button></form><div id="track-result" class="mt-8"></div></main>
     <script type="module">
+        import { privateAccess } from './private-access.js';
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-        import { getFirestore, getDoc, updateDoc, doc, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+        import { getFirestore, updateDoc, doc, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
         import { getAuth } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
         const app = initializeApp({ apiKey: "AIzaSyCzcxTLAUH83sQsia4dPg5py19YzRsmw0o", authDomain: "remagstyle-43b41.firebaseapp.com", projectId: "remagstyle-43b41", messagingSenderId: "145831201308", appId: "1:145831201308:web:489a014516356f73a72dd9" });
-        const auth = getAuth(app); const db = getFirestore(app); const form = document.getElementById('track-form'); const input = document.getElementById('order-number'); const result = document.getElementById('track-result');
+        const auth = getAuth(app); const db = getFirestore(app); const access = privateAccess(app); access.sessionControl(); const form = document.getElementById('track-form'); const input = document.getElementById('order-number'); const result = document.getElementById('track-result');
         let liveOrderUnsubscribe = null;
         const paymentWorkerUrl = 'https://api.remag.style';
         function escapeHtml(value) { return String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]); }
@@ -47,6 +52,7 @@
             notice.setAttribute('role', 'status');
             notice.textContent = message;
             result.prepend(notice);
+            return notice;
         }
         function renderAmountDue(order, orderId) {
             // The amount shown here is the same order field the payment server charges: paymentAmount.
@@ -125,7 +131,10 @@
                 }
             });
         }
+        let lookupSequence = 0;
         async function trackOrder(orderNumber) {
+            const attempt = ++lookupSequence;
+            guestEmail = '';
             liveOrderUnsubscribe?.();
             liveOrderUnsubscribe = null;
             result.innerHTML = '<p class="text-center text-xs text-brand-muted">Looking up your order...</p>';
@@ -138,19 +147,29 @@
                     body: JSON.stringify({ orderNumber })
                 });
                 const lookup = await lookupResponse.json().catch(() => ({}));
+                if (attempt !== lookupSequence) return;
                 if (lookupResponse.status === 404 || lookupResponse.status === 400) { result.innerHTML = notFound; return; }
                 if (lookupResponse.status === 429) { result.innerHTML = '<p class="border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800">Too many attempts. Please wait a minute and try again.</p>'; return; }
                 if (!lookupResponse.ok || !lookup.orderId) throw new Error('Order lookup failed.');
-                const orderSnapshot = await getDoc(doc(db, 'orders', lookup.orderId));
+                const record = await access.read(db,'orders',lookup.orderId);
+                if (attempt !== lookupSequence) return;
+                if (!record) { access.prompt(result,'order',orderNumber); return lookup.orderId; }
+                const {snapshot:orderSnapshot, db:orderDb} = record;
                 if (!orderSnapshot.exists()) { result.innerHTML = notFound; return; }
                 const orderDocument = { id: orderSnapshot.id };
                 const order = orderSnapshot.data();
                 const date = order.createdAt?.toDate?.().toLocaleDateString() || 'Just submitted';
                 result.innerHTML = `<article class="border border-brand-border bg-white p-6"><div class="flex flex-wrap items-start justify-between gap-4"><div><p class="text-[10px] uppercase tracking-[0.2em] text-brand-muted">${escapeHtml(order.orderNumber)}</p><h2 class="mt-2 font-serif text-3xl">${escapeHtml(order.garment)}</h2><p class="mt-1 text-xs text-brand-muted">${escapeHtml(order.occasion)}</p></div><span class="border border-brand-border px-3 py-2 text-[10px] uppercase tracking-[0.15em]">${escapeHtml(order.status)}</span></div><div class="mt-6 grid grid-cols-2 gap-4 border-t border-brand-border pt-4 text-xs text-brand-muted"><p>Submitted<br><span class="text-brand-text">${escapeHtml(date)}</span></p><p>Delivery<br><span class="text-brand-text">${escapeHtml(order.deliveryStatus)}</span></p></div>${order.adminMessage ? `<div class="mt-5 border-l-2 border-brand-text bg-brand-bg px-3 py-2 text-[11px] leading-5 text-brand-text"><span class="font-medium uppercase tracking-[0.12em]">Atelier update</span><br>${escapeHtml(order.adminMessage)}</div><form id="guest-reply-form" class="mt-4 flex flex-col gap-2 sm:flex-row"><input name="clientReply" required maxlength="1000" placeholder="Reply to the atelier" class="min-w-0 flex-1 border border-brand-border bg-brand-bg px-3 py-2.5 text-[11px] focus:border-brand-text focus:outline-none"><button type="submit" class="bg-brand-text px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.15em] text-white hover:bg-black/80">Send reply</button></form>` : ''}${order.clientReply ? `<div class="mt-3 border-l-2 border-brand-border px-3 py-2 text-[11px] leading-5 text-brand-muted"><span class="font-medium uppercase tracking-[0.12em] text-brand-text">Your reply</span><br>${escapeHtml(order.clientReply)}</div>` : ''}</article>`;
                 renderAmountDue(order, orderDocument.id);
-                liveOrderUnsubscribe = onSnapshot(doc(db, 'orders', orderDocument.id), (snapshot) => {
+                liveOrderUnsubscribe = onSnapshot(doc(orderDb, 'orders', orderDocument.id), (snapshot) => {
+                    if (attempt !== lookupSequence) return;
                     if (snapshot.exists()) renderAmountDue(snapshot.data(), snapshot.id);
-                }, (error) => console.error('Unable to listen for order payment updates:', error));
+                    else result.innerHTML = notFound;
+                }, (error) => {
+                    if (attempt !== lookupSequence) return;
+                    if (error.code === 'permission-denied') access.prompt(result,'order',orderNumber);
+                    else showNotice('info','Live updates paused. Reload to check the latest status.');
+                });
                 const replyForm = document.getElementById('guest-reply-form');
                 replyForm?.addEventListener('submit', async (event) => {
                     event.preventDefault();
@@ -160,7 +179,7 @@
                     button.disabled = true;
                     button.textContent = 'Sending...';
                     try {
-                        await updateDoc(doc(db, 'orders', orderDocument.id), { clientReply: reply, clientReplyAt: serverTimestamp() });
+                        await updateDoc(doc(orderDb, 'orders', orderDocument.id), { clientReply: reply, clientReplyAt: serverTimestamp() });
                         order.clientReply = reply;
                         replyForm.outerHTML = `<div class="mt-3 border-l-2 border-brand-border px-3 py-2 text-[11px] leading-5 text-brand-muted"><span class="font-medium uppercase tracking-[0.12em] text-brand-text">Your reply</span><br>${escapeHtml(reply)}</div>`;
                     } catch (error) {
@@ -169,7 +188,8 @@
                         console.error('Unable to send guest reply:', error);
                     }
                 });
-            } catch (error) { result.innerHTML = '<p class="border border-red-200 bg-red-50 p-4 text-xs text-red-700">We could not look up your order right now.</p>'; console.error('Unable to track order:', error); }
+                return orderDocument.id;
+            } catch (error) { if (attempt !== lookupSequence) return; result.innerHTML = '<p class="border border-red-200 bg-red-50 p-4 text-xs text-red-700">We could not look up your order right now.</p>'; console.error('Unable to track order:', error); }
         }
         function cleanPaymentParams() {
             const cleanUrl = new URL(window.location.href);
@@ -179,20 +199,23 @@
         function noticeForStatus(status) {
             switch (status) {
                 case 'paid': return ['success', 'Payment received. Thank you!'];
-                case 'pending': return ['info', 'Your payment has not been completed yet. If you were charged, please refresh this page in a minute or contact the atelier.'];
+                case 'pending': return ['info', 'Your payment is pending. Check again in a minute before making another payment.'];
                 case 'abandoned': return ['info', 'The payment was not completed. You can try again whenever you are ready.'];
                 case 'failed': return ['error', 'The payment was not successful. Please try again.'];
                 case 'reversed': return ['error', 'This payment was reversed. Please contact the atelier.'];
                 case 'under_review': return ['info', 'We received your payment and the atelier is checking it. You do not need to pay again.'];
                 case 'verification_unavailable':
-                case 'busy': return ['info', 'We could not confirm your payment just yet. Please refresh this page in a moment.'];
+                case 'busy': return ['info', 'We could not confirm your payment yet. Check again before paying.'];
                 case 'unknown_reference': return ['error', 'We could not find this payment. Please contact the atelier if you were charged.'];
                 default: return ['error', 'We could not confirm your payment. If you were charged, please contact the atelier.'];
             }
         }
         async function verifyPaymentReturn(reference, orderNumber) {
             result.innerHTML = '<p class="text-center text-xs text-brand-muted">Verifying your payment...</p>';
-            let notice = noticeForStatus();
+            const started = lookupSequence;
+            let status = 'verification_unavailable';
+            let verifiedOrder;
+            cleanPaymentParams();
             try {
                 // Only the payment reference is sent. Paystack is asked directly, on the server, whether it really succeeded.
                 const response = await fetch(`${paymentWorkerUrl}/verify-payment`, {
@@ -201,13 +224,32 @@
                     body: JSON.stringify({ reference })
                 });
                 const verification = await response.json().catch(() => ({}));
-                notice = noticeForStatus(verification.status);
+                verifiedOrder = verification.orderId;
+                if (response.ok && verification.reference === reference && verifiedOrder &&
+                    (verification.status !== 'paid' || verification.ok === true)) {
+                    status = verification.status;
+                } else if (verification.status === 'unknown_reference') {
+                    status = 'unknown_reference';
+                }
             } catch (error) {
                 console.error('Unable to verify Paystack payment:', error);
             }
-            cleanPaymentParams();
-            await trackOrder(orderNumber);
-            showNotice(notice[0], notice[1]);
+            if (started !== lookupSequence) return;
+            const currentId = await trackOrder(orderNumber);
+            if (lookupSequence !== started + 1) return;
+            if (verifiedOrder && currentId !== verifiedOrder) status = 'unknown_reference';
+            const notice = showNotice(...noticeForStatus(status));
+            if (['pending','busy','verification_unavailable'].includes(status)) {
+                const retry = document.createElement('button');
+                retry.type = 'button';
+                retry.className = 'block mt-3 px-4 py-3 border underline';
+                retry.textContent = 'Check payment status';
+                retry.onclick = () => {
+                    retry.disabled = true;
+                    verifyPaymentReturn(reference,orderNumber);
+                };
+                notice.append(retry);
+            }
         }
         form.addEventListener('submit', (event) => { event.preventDefault(); trackOrder(input.value.trim().toUpperCase()); });
         const searchParams = new URLSearchParams(window.location.search);
@@ -218,7 +260,7 @@
         if (paymentReference && initialOrder) verifyPaymentReturn(paymentReference, initialOrder.toUpperCase());
         else if (initialOrder) {
             trackOrder(initialOrder.toUpperCase()).then(() => {
-                if (paymentCancelled) { cleanPaymentParams(); showNotice('info', 'Payment cancelled. You have not been charged.'); }
+                if (paymentCancelled) { cleanPaymentParams(); showNotice('info', 'Checkout closed. Check your payment status before paying again.'); }
             });
         }
         // If the customer presses Back from Paystack, reload so the Pay button is fresh.

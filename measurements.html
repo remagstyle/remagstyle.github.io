@@ -20,16 +20,16 @@
     <title>Measurements | REMAGSTYLE</title>
     <meta name="robots" content="noindex, follow">
     <link rel="icon" type="image/png" href="image/Logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>body { font-family: 'Inter', sans-serif; } .font-serif { font-family: 'Cormorant Garamond', serif; }</style>
     <link rel="stylesheet" href="site-theme.css">
     <script src="terms-consent.js" defer></script>
     <script src="bottom-nav.js" defer></script>
     <link rel="stylesheet" href="css/measurements.css">
+    <link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="client.css">    <link rel="stylesheet" href="winter.css">
+    <script defer src="winter.js"></script>
 </head>
-<body class="site-theme min-h-screen bg-brand-bg text-brand-text">
+<body class="fit site-theme min-h-screen bg-brand-bg text-brand-text">
     <header class="border-b border-brand-border/60 bg-brand-bg/95">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
             <a href="index.html" aria-label="REMAGSTYLE home"><img src="image/Logo.png" width="512" height="512" alt="REMAGSTYLE" class="h-14 w-14 object-contain"></a>
@@ -40,12 +40,14 @@
         <p class="text-[10px] font-medium uppercase tracking-[0.25em] text-brand-muted">Bespoke Measurements</p>
         <h1 class="mt-2 font-serif text-4xl font-light sm:text-5xl">Your measurements</h1>
         <p id="measurement-intro" class="mt-3 text-xs leading-6 text-brand-muted">Loading your selected garment...</p>
-        <section class="mt-8 border border-brand-border bg-white p-5 sm:p-8">
+        <section class="mt-8 fit-layout">
             <form id="measurements-form" data-requires-terms class="space-y-5">
-                <h2 id="measurement-stage-title" class="font-serif text-2xl font-light">Measurements</h2>
+                <div class="fit-tools"><span id="stage-count" aria-live="polite"></span><div role="group" aria-label="Measurement units"><button type="button" data-unit="cm" aria-pressed="true">cm</button><button type="button" data-unit="in" aria-pressed="false">in</button></div></div>
+                <progress aria-label="Measurement steps" id="fit-progress"></progress>
+                <h2 tabindex="-1" id="measurement-stage-title" class="font-serif text-2xl font-light">Measurements</h2>
                 <button type="button" id="size-chart-btn" class="hidden items-center gap-2 border border-brand-border px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-brand-text transition-colors hover:bg-brand-text hover:text-white" aria-haspopup="dialog" aria-controls="size-chart-modal">
                     <span aria-hidden="true" class="flex h-5 w-5 items-center justify-center rounded-full border border-current text-[11px] leading-none">?</span>
-                    Don't know measurements
+                    View size chart
                 </button>
                 <div id="measurement-fields" class="grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
                 <div class="flex gap-3">
@@ -53,21 +55,33 @@
                     <button type="button" id="measurement-next-btn" class="hidden flex-1 bg-brand-text py-3.5 text-[10px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-black/80">Next</button>
                     <button type="submit" id="submit-order-btn" class="flex-1 bg-brand-text py-3.5 text-[10px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-black/80">Submit Order</button>
                 </div>
+                <button type="button" class="rs-link" id="save-fit">Save progress in this tab</button>
                 <p id="measurement-message" class="hidden p-3 text-[11px]" role="status"></p>
             </form>
+            <div class="guide">
+              <svg role="img" aria-label="Tape positions at the chest, natural waist and fullest part of the hips" viewBox="0 0 260 196" fill="none" stroke="currentColor">
+                <path d="M60 7 Q62 27 28 31 Q16 35 13 67 L4 152 M37 56 Q42 78 27 116 L18 158 M37 56 Q36 72 46 93 C50 111 27 123 33 162 L38 192 M74 161 L66 192 M74 161 L82 192 M110 192 L115 162 C121 123 98 111 102 93 Q112 72 111 56 M111 56 Q106 78 121 116 L130 158 M144 152 L135 67 Q132 35 120 31 Q86 27 88 7" stroke-width="1.5"/>
+                <g stroke-dasharray="3 3"><path d="M38 64h120 M46 100h112 M33 142h125"/></g>
+                <g stroke-width="5" stroke="#a36740"><path d="M38 64q36 6 72 0 M46 100q28 6 56 0 M33 142q41 7 82 0"/></g>
+                <g fill="currentColor" stroke="none" font-size="15"><text x="165" y="69">Chest</text><text x="165" y="105">Waist</text><text x="165" y="147">Hips</text></g>
+              </svg>
+              <h2 class="guide-title">Taking your measurements</h2>
+              <p id="fit-help">Use a soft tape over light clothing. Stand naturally and keep the tape snug without pulling it tight.</p>
+              <a class="rs-link" href="appointment.html" target="_blank" rel="noopener">Book a fitting &#8599;</a>
+            </div>
         </section>
     </main>
-    <div id="size-chart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="size-chart-title">
+    <dialog id="size-chart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" aria-modal="true" aria-labelledby="size-chart-title">
         <div class="relative flex max-h-[92vh] w-full max-w-3xl flex-col bg-white shadow-xl">
             <div class="flex items-center justify-between border-b border-brand-border px-5 py-3">
                 <h2 id="size-chart-title" class="font-serif text-xl font-light">Size chart</h2>
                 <button type="button" id="size-chart-close" class="px-2 text-2xl leading-none text-brand-muted hover:text-brand-text" aria-label="Close size chart">&times;</button>
             </div>
             <div class="overflow-auto p-3 sm:p-5">
-                <div id="size-chart-body" class="overflow-x-auto"></div>
+                <div id="size-chart-body" tabindex="0" role="region" aria-labelledby="size-chart-title" class="overflow-x-auto"></div>
             </div>
         </div>
-    </div>
+    </dialog>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
         import { getAuth } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
@@ -79,7 +93,15 @@
         const auth = getAuth(app);
         const photoAuth = getAuth(photoApp);
         const db = getFirestore(app);
-        const draft = JSON.parse(sessionStorage.getItem('remagstyle-order-draft') || 'null');
+        const draftKey='remagstyle-order-draft';
+        let draft;
+        try {
+            draft=JSON.parse(sessionStorage.getItem(draftKey));
+            if(draft?.clientUid){
+                await auth.authStateReady();
+                if(auth.currentUser?.uid!==draft.clientUid) draft=null;
+            }
+        } catch { draft=null; }
         // Accept only photos uploaded by the auth identity that created the order draft.
         const PHOTO_ID_RE = /^remagstyle-inspiration\/([A-Za-z0-9]{1,128})\/[a-f0-9]{32}$/;
         const PHOTO_FORMATS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif', 'heic', 'heif'];
@@ -315,33 +337,94 @@
             }
         };
 
-        if (!draft?.garment || !measurementSets[draft.garment]) {
-            intro.textContent = 'No order draft was found. Please return to the order form.';
-            form.classList.add('hidden');
+        if (!draft?.garment || !Object.hasOwn(measurementSets,draft.garment)) {
+            intro.innerHTML='Choose a garment first. <a class="underline" href="guest-order.html">Start an order</a> or <a class="underline" href="client-dashboard.html#new">return to your account</a>.';
+            form.hidden=true;
         } else {
-            const isBridal = draft.garment === 'Bridal Couture';
-            let currentStage = isBridal ? 'vertical' : 'standard';
-            let measurementValues = draft.measurements || {};
-            intro.textContent = `Measurements for ${draft.garment}. Enter each measurement in centimeters.`;
-            const getStageFields = () => isBridal ? measurementSets[draft.garment][currentStage] : measurementSets[draft.garment];
-            const collectMeasurements = () => {
-                measurementValues = {
-                    ...measurementValues,
-                    ...Object.fromEntries([...new FormData(form).entries()].map(([key, value]) => [key, Number(value)]))
-                };
+            const selection=measurementSets[draft.garment];
+            const groups=Array.isArray(selection) ? {Measurements:selection} : {'Vertical measurements':selection.vertical,'Horizontal measurements':selection.horizontal};
+            const stages=[];
+            for(const [title,list] of Object.entries(groups)){
+                const size=Math.ceil(list.length/Math.ceil(list.length/6));
+                for(let i=0;i<list.length;i+=size) stages.push({title,list:list.slice(i,i+size)});
+            }
+            let index=Number.isInteger(draft.fitStep)&&stages[draft.fitStep]?draft.fitStep:0, unit='cm';
+            const measurementValues={};
+            const valid=value=>Number.isFinite(value)&&value>=1&&value<=500;
+            for(const [key] of Object.values(groups).flat()){
+                const value=draft.measurements?.[key];
+                if(valid(value)) measurementValues[key]=value;
+            }
+            intro.textContent=draft.garment+' · All fields are required. Measurements are recorded in centimetres.';
+            const help=document.getElementById('fit-help');
+            const general=help.textContent;
+            function guide(key){
+                if(/to|length|height/i.test(key))return 'Measure along the body between the indicated points. Ask someone to help so you can stand straight.';
+                if(/waist/i.test(key))return 'Wrap the tape around your natural waist, above your belly button. Breathe normally and keep the tape level.';
+                if(/hip|seat/i.test(key))return 'Stand with your feet together. Pass the tape around the fullest part of your hips and seat, parallel to the floor.';
+                if(/^(bust|chest)$/i.test(key))return 'Pass the tape under your arms and around the fullest part of your chest. Keep it level across your back.';
+                return general;
+            }
+            const collectMeasurements=()=>{
+                for(const field of fields.querySelectorAll('input')){
+                    if(field.value===field.dataset.rendered) continue;
+                    const value=Number((field.valueAsNumber*(unit==='cm'?1:2.54)).toFixed(5));
+                    if(valid(value)) measurementValues[field.name]=value;
+                    else if(unit==="in" && field.valueAsNumber===0.3937) measurementValues[field.name]=1;
+                    else if(unit==="in" && field.valueAsNumber===196.8504) measurementValues[field.name]=500;
+                    else delete measurementValues[field.name];
+                }
             };
-            const renderStage = () => {
-                const measurementFields = getStageFields();
-                const stageLabel = currentStage === 'vertical' ? 'Vertical Measurement' : 'Horizontal Measurement';
-                stageTitle.textContent = isBridal ? stageLabel : 'Measurements';
-                fields.innerHTML = measurementFields.map(([key, label]) => `<label class="block"><span class="mb-1 block text-[10px] uppercase tracking-[0.2em] text-brand-muted">${label}</span><input type="number" min="1" step="0.1" name="${key}" required value="${measurementValues[key] || ''}" placeholder="${label}" class="w-full border border-brand-border bg-brand-bg px-3.5 py-3 text-xs focus:border-brand-text focus:outline-none"></label>`).join('');
-                nextMeasurementButton.classList.toggle('hidden', !isBridal || currentStage !== 'vertical');
-                submitOrderButton.classList.toggle('hidden', isBridal && currentStage === 'vertical');
+            document.getElementById('save-fit').onclick=()=>{
+                collectMeasurements();
+                try {
+                    sessionStorage.setItem(draftKey,JSON.stringify({...draft,measurements:measurementValues,fitStep:index}));
+                    message.textContent='Valid entries saved for this tab. Return to this page before closing the tab to resume.';
+                } catch {message.textContent='Unable to save progress. Keep this page open.';}
             };
-
+            function renderStage(){
+                const last=index===stages.length-1;
+                const stage=stages[index];
+                document.getElementById('stage-count').textContent='Step '+(index+1)+' of '+stages.length;
+                document.getElementById('fit-progress').value=(index+1)/stages.length;
+                stageTitle.textContent=stage.title;
+                fields.replaceChildren();
+                for(const [key,label] of stage.list){
+                    const wrapper=document.createElement('label');
+                    wrapper.textContent=label+' ('+unit+')';
+                    const field=document.createElement('input');
+                    const value=measurementValues[key];
+                    Object.assign(field,{type:'number',name:key,required:true,step:'any',inputMode:'decimal',
+                        min:unit==='cm'?'1':'0.3937',max:unit==='cm'?'500':'196.8504'});
+                    field.value=field.dataset.rendered=value==null?'':String(unit==='cm'?value:Number((value/2.54).toFixed(4)));
+                    field.onfocus=()=>{
+                        help.textContent=guide(key);
+                        if(matchMedia('(max-width:760px)').matches){
+                            const hint=document.createElement('small');
+                            hint.textContent=help.textContent;
+                            wrapper.append(hint);
+                            field.onblur=()=>hint.remove();
+                        }
+                    };
+                    wrapper.append(field);
+                    fields.append(wrapper);
+                }
+                help.textContent=general;
+                nextMeasurementButton.classList.toggle('hidden',last);
+                submitOrderButton.classList.toggle('hidden',!last);
+                form.toggleAttribute('data-requires-terms',last);
+            }
+            document.querySelectorAll('[data-unit]').forEach(button=>button.onclick=()=>{
+                if(unit===button.dataset.unit)return;
+                for(const field of fields.querySelectorAll('input'))if(field.value&&!field.reportValidity())return;
+                collectMeasurements();
+                unit=button.dataset.unit;
+                document.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+                renderStage();
+            });
             renderStage();
 
-            // "Don't know measurements" help: shows the size chart that matches the selected gender.
+            // "View size chart" help: shows the size chart that matches the selected gender.
             // A row with `note` instead of `values` spans every size column; a row with `section` is a group heading.
             const sizeCharts = {
                 Male: {
@@ -400,6 +483,7 @@
             const sizeChartModal = document.getElementById('size-chart-modal');
             if (sizeChart) {
                 const closeSizeChart = () => {
+                    sizeChartModal.close();
                     sizeChartModal.classList.add('hidden');
                     sizeChartModal.classList.remove('flex');
                     document.body.classList.remove('overflow-hidden');
@@ -410,6 +494,7 @@
                 sizeChartButton.classList.remove('hidden');
                 sizeChartButton.classList.add('inline-flex');
                 sizeChartButton.addEventListener('click', () => {
+                    sizeChartModal.showModal();
                     sizeChartModal.classList.remove('hidden');
                     sizeChartModal.classList.add('flex');
                     document.body.classList.add('overflow-hidden');
@@ -417,33 +502,35 @@
                 });
                 document.getElementById('size-chart-close').addEventListener('click', closeSizeChart);
                 sizeChartModal.addEventListener('click', (event) => { if (event.target === sizeChartModal) closeSizeChart(); });
-                document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !sizeChartModal.classList.contains('hidden')) closeSizeChart(); });
+                sizeChartModal.addEventListener('cancel',event=>{event.preventDefault();closeSizeChart();});
             }
 
             document.getElementById('measurements-back-btn').addEventListener('click', () => {
-                if (isBridal && currentStage === 'horizontal') {
-                    collectMeasurements();
-                    currentStage = 'vertical';
-                    renderStage();
+                if(index===0){
+                    if(history.length>1)history.back();
+                    else location.href=draft.clientUid?'client-dashboard.html#new':'guest-order.html';
                     return;
                 }
-                if (window.history.length > 1) {
-                    window.history.back();
-                } else {
-                    window.location.href = 'guest-order.html';
-                }
+                collectMeasurements();
+                index--;
+                renderStage();
+                stageTitle.focus();
             });
 
             nextMeasurementButton.addEventListener('click', () => {
-                if (!form.reportValidity()) return;
+                if (!form.reportValidity()||index>=stages.length-1)return;
                 collectMeasurements();
-                currentStage = 'horizontal';
+                index++;
                 renderStage();
+                stageTitle.focus();
             });
-
             form.addEventListener('submit', async (event) => {
                 event.preventDefault();
-                if (!form.reportValidity()) return;
+                if(index<stages.length-1){nextMeasurementButton.click();return;}
+                if(!form.reportValidity()||submitOrderButton.disabled)return;
+                collectMeasurements();
+                const missing=stages.findIndex(stage=>stage.list.some(([key])=>!valid(measurementValues[key])));
+                if(missing>=0){index=missing;renderStage();form.reportValidity();return;}
                 submitOrderButton.disabled = true;
                 submitOrderButton.textContent = 'Submitting...';
                 collectMeasurements();
@@ -453,6 +540,7 @@
                     await photoAuth.authStateReady();
                     const userId = auth.currentUser && !auth.currentUser.isAnonymous ? auth.currentUser.uid : null;
                     const photoOwnerUid = (auth.currentUser || photoAuth.currentUser)?.uid || null;
+                    if(draft.clientUid && draft.clientUid!==userId)throw Error('Please sign in again');
                     const order = {
                         orderNumber,
                         guestOrder: !userId,
